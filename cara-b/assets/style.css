@@ -1736,3 +1736,26 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 .pd-v2 .pd-side{grid-column:1/-1;margin-top:28px}
 .pd-v2 .pd-cov+.pd-g{margin-top:40px}
 }
+/* t472 — P4. Pausa visual en el texto (≤820 px): la foto sale de la tira y se coloca entre bloques, sin recorte; en escritorio, todo como antes. */
+.pd-pz{display:none;margin:40px 0 0}
+.pd-pz img{display:block;height:clamp(280px,min(56svh,calc(78vw / var(--ar,1))),480px);width:auto;max-width:none}
+.prose-pd .pd-pz+p{margin-top:40px}
+.n-mo{display:none}
+@media (max-width:820px){
+.pd-v2 .pd-pz{display:block}
+.pd-v2 .pd-s2 .fx-car>li.fx-dk{display:none}
+.pd-v2 .n-dk{display:none}
+.pd-v2 .n-mo{display:inline}
+.pd-v2 .pd-s2 figcaption.n-dk{display:none}
+.pd-v2 .pd-ah>div{margin-top:14px}
+}
+/* t472 — cierre común: la cursiva serif de la cita de Análisis (Music). */
+.pd-v2 .prose-pd p.p-cl{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,2.2vw,32px);line-height:1.28;color:var(--bone);margin-top:40px}
+.pd-v2 .prose-pd p.p-cl em{font:inherit;color:inherit}
+.pd-v2 .prose-pd .gap+p.p-cl{margin-top:0}
+/* t472 — lista de pequeñas razones (Mi vida): 12 px entre líneas. */
+.pd-v2 .prose-pd p.p-r+p.p-r{margin-top:12px}
+/* t472 — «Siguiente proyecto»: miniatura sin recorte en los 4 proyectos; oculta en móvil. */
+.nx-fit .next-i{aspect-ratio:auto;overflow:visible}
+.nx-fit .next-i img{height:auto;object-fit:initial}
+@media (max-width:480px){.pg-proj .next-i{display:none}}

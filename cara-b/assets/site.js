@@ -230,7 +230,7 @@ w.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame
 
 /* t352 · carrusel de tiras finales (.fx-car, ≤820 px): botones 01/0N, tocar = siguiente en bucle, marca la visible. En escritorio no hace nada. */
 (()=>{const u=document.querySelector('.pd-s2 .fx,.pd-s2 .fxm');if(!u)return;
-if(!u.classList.contains('fx-car'))return;const lis=[...u.children],n=lis.length;if(n<2)return;const MQ=matchMedia('(max-width: 820px)');const RM=matchMedia('(prefers-reduced-motion: reduce)');
+if(!u.classList.contains('fx-car'))return;const lis=[...u.children].filter(li=>!li.classList.contains('fx-dk')),n=lis.length;if(n<2)return;const MQ=matchMedia('(max-width: 820px)');const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const SPMQ=matchMedia('(max-width: 820px)');let vis=false;const spa=()=>document.documentElement.classList.toggle('sp-away',vis&&SPMQ.matches);new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;spa()})).observe(u.closest('.pd-s2'));SPMQ.addEventListener('change',spa);
 lis.forEach((li,i)=>li.id=li.id||'fx-'+(i+1));
 const nav=document.createElement('div');nav.className='fx-dots';nav.setAttribute('role','group');nav.setAttribute('aria-label','Elegir foto');
