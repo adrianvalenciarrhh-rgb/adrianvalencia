@@ -34,30 +34,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter Tight', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        'carbon': '#0A0A0A',
-                        'off-white': '#FAFAFA',
-                        'accent': '#FF3B30',
-                    },
-                    spacing: {
-                        'container': '5vw',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <link rel="stylesheet" href="style.css?v=5b150bd634">
+    <link rel="stylesheet" href="style.css?v=4511f558b3">
+    <link rel="stylesheet" href="tw.css?v=fcce692b6a">
 </head>
 <body class="bg-off-white text-carbon selection:bg-carbon selection:text-white antialiased overflow-x-hidden font-body">
 
@@ -189,7 +167,7 @@
                                     <p class="entry-copy text-base md:text-lg font-light leading-relaxed">Sistema agéntico personal con múltiples agentes especializados. Memoria compartida en Notion, Grok Bot como escenario de actuación y un método común: protocolos, skills y prompt engineering para adecuar la red a mí. Utilicé este proyecto para planificar mi estrategia profesional y personal a largo plazo. Rediseñé mi perfil en LinkedIn, creé una web personal y ordené mi formación hacia el perfil que busco.</p>
                                     <div class="entry-link"><a href="#panel-e2" onclick="var t=document.querySelector('[aria-controls=panel-e2]');if(t){event.preventDefault();if(t.getAttribute('aria-expanded')!=='true')t.click();setTimeout(function(){var a=t.closest('article')||t,n=document.getElementById('navbar'),o=n?n.offsetHeight:0;window.scrollTo({top:a.getBoundingClientRect().top+window.scrollY-o,behavior:'smooth'});},720);}" class="inline-flex items-center gap-2 border-b border-carbon pb-1 hover:text-accent hover:border-accent transition-colors font-mono text-xs uppercase tracking-wide">Sigue explorando ↓</a></div>
                                 </div>
-                                <div class="project-figure project-figure--square relative shadow-xl rounded overflow-hidden bg-carbon/5 entry-media"><img src="public/img/agentes.jpg" alt="Figura bailando con un velo blanco, desenfocada por el movimiento sobre fondo oscuro" width="1000" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>
+                                <div class="project-figure project-figure--square relative shadow-xl rounded overflow-hidden bg-carbon/5 entry-media"><img src="public/img/agentes.jpg" srcset="public/img/agentes-600.webp 600w, public/img/agentes.webp 1000w" sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 40vw, 420px" alt="Figura bailando con un velo blanco, desenfocada por el movimiento sobre fondo oscuro" width="1000" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>
                             </div>
                         </div>
                     </div>
@@ -216,7 +194,7 @@
                                     <p class="entry-copy text-base md:text-lg font-light leading-relaxed">Diseño de mi propia imagen como un proyecto: ser significativo. Construí mi plataforma personal en Framer y alineé LinkedIn con ella, mostrando quién soy. Colaboré en una comunidad digital defendiendo mi criterio y pensamientos, logrando +25K likes en una publicación única. Empecé por mi propio relato —⁠lo externo es una consecuencia más.</p>
                                     <div class="entry-link"><a href="/cara-b/" class="inline-flex items-center gap-2 border-b border-carbon pb-1 hover:text-accent hover:border-accent transition-colors font-mono text-xs uppercase tracking-wide">Visitar proyecto ↗</a></div>
                                 </div>
-                                <div class="project-figure project-figure--square relative shadow-xl rounded overflow-hidden bg-carbon/5 entry-media"><img src="public/img/crafting-visibility.jpg" alt="Atardecer en el campo con un eucalipto en primer plano, imagen de la marca personal de Adrián Valencia" width="1000" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>
+                                <div class="project-figure project-figure--square relative shadow-xl rounded overflow-hidden bg-carbon/5 entry-media"><img src="public/img/crafting-visibility.jpg" srcset="public/img/crafting-visibility-600.webp 600w, public/img/crafting-visibility.jpg 1000w" sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 40vw, 420px" alt="Atardecer en el campo con un eucalipto en primer plano, imagen de la marca personal de Adrián Valencia" width="1000" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>
                             </div>
                         </div>
                     </div>
@@ -243,7 +221,7 @@
                                     <p class="entry-copy text-base md:text-lg font-light leading-relaxed">Desde octubre de 2025 colaboro en remoto como Music Content Collaborator en @weloveurban, plataforma urbana de cultura musical en el cruce entre el arte y la sensibilidad (EN/ES). Mi trabajo marcó a personas y les dio fuerzas para continuar. Comunidad: +200K seguidores · +3.000 posts. <span class="nuevo-tag font-mono text-accent border border-accent" style="display:inline-block;font-size:.625em;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:.3em .6em .2em;border-radius:999px;vertical-align:.17em;margin-left:.4em;margin-right:.4em">Nuevo</span> En noviembre de 2026 participé como invitado, junto a @weloveurban, en la grabación de la Hybrid DJ Session de Mi Compa el Chino en Vanta Radio (Barcelona), e ideé preguntas para un nuevo formato de entrevistas.</p>
                                     <div class="entry-link"><a href="https://www.instagram.com/weloveurban/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border-b border-carbon pb-1 hover:text-accent hover:border-accent transition-colors font-mono text-xs uppercase tracking-wide">Visitar proyecto ↗</a></div>
                                 </div>
-                                <div class="project-figure project-figure--square relative shadow-xl rounded overflow-hidden bg-carbon/5 entry-media"><img src="public/img/weloveurban.jpg" alt="Logotipo de WE ♥ URBAN sobre una fotografía desenfocada de tonos verdes y rojos, publicación de @weloveurban" width="1000" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>
+                                <div class="project-figure project-figure--square relative shadow-xl rounded overflow-hidden bg-carbon/5 entry-media"><img src="public/img/weloveurban.jpg" srcset="public/img/weloveurban-600.webp 600w, public/img/weloveurban.webp 1000w" sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 40vw, 420px" alt="Logotipo de WE ♥ URBAN sobre una fotografía desenfocada de tonos verdes y rojos, publicación de @weloveurban" width="1000" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>
                             </div>
                         </div>
                     </div>

@@ -275,3 +275,6 @@ a:focus-visible {
 
 /* t309: centra «Nuevo» en su cápsula cuando el texto pasa a 18px */
 @media (min-width:768px){.nuevo-tag{padding-top:.33em!important;padding-bottom:.17em!important;vertical-align:.09em!important}}
+
+/* R1 B11 · OPCIONAL Y AISLABLE: grises un punto más legibles (borrar este bloque para volver atrás) */
+html .text-carbon\/50{color:rgb(10 10 10 / .6)}
