@@ -243,3 +243,21 @@ bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));lis.forEach(li=>li.quer
 ['touchmove','wheel'].forEach(ev=>u.addEventListener(ev,()=>{want=null},{passive:true}));
 u.addEventListener('keydown',e=>{if(!MQ.matches)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
 MQ.addEventListener('change',mark);mark();})();
+
+/* t494 · Robe (solo .jx-robe, ≤767): mismos gestos que Marca, personal. Tocar la foto o 01/0N pasa a la siguiente. Sin avance al hacer scroll. En tablet y escritorio no hace nada. */
+(()=>{const u=document.querySelector('.jx.jx-robe .jx-strip');if(!u)return;const lis=[...u.children].filter(li=>!li.classList.contains('jx-car-nav')),n=lis.length;if(n<2)return;
+const MQ=matchMedia('(max-width: 767px)');const RM=matchMedia('(prefers-reduced-motion: reduce)');
+lis.forEach((li,i)=>{li.id=li.id||('rxc-'+(i+1))});
+const group=document.createElement('div');group.className='jx-car-dots';group.setAttribute('role','group');group.setAttribute('aria-label','Elegir foto');
+const bs=lis.map((li,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','Foto '+(i+1)+' de '+n);b.setAttribute('aria-controls',li.id);group.appendChild(b);return b});
+u.after(group);
+const x0=()=>lis[0].offsetLeft;let want=null;const tgt=i=>Math.min(Math.max(0,lis[i].offsetLeft-x0()),Math.max(0,u.scrollWidth-u.clientWidth));
+const cur=()=>{if(want!==null&&Math.abs(u.scrollLeft-tgt(want))<4)return want;const x=u.scrollLeft;let k=0,b=1e9;lis.forEach((li,i)=>{const d=Math.abs(li.offsetLeft-x0()-x);if(d<b){b=d;k=i}});if(u.scrollLeft+u.clientWidth>=u.scrollWidth-4)k=n-1;return k};
+const go=i=>{if(!MQ.matches)return;i=(i+n)%n;want=i;setTimeout(()=>mark(),0);u.scrollTo({left:Math.max(0,lis[i].offsetLeft-x0()),behavior:RM.matches?'auto':'smooth'})};
+const mark=()=>{const k=cur();bs.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));if(MQ.matches)u.setAttribute('aria-roledescription','carrusel');else{u.removeAttribute('aria-roledescription');u.removeAttribute('tabindex');u.scrollLeft=0;want=null}};
+let t=0;u.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(mark)},{passive:true});
+bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+lis.forEach(li=>{const img=li.querySelector('img');if(!img)return;img.addEventListener('click',()=>{if(!MQ.matches)return;const k=cur();go(k===n-1?0:k+1)})});
+['touchmove','wheel'].forEach(ev=>u.addEventListener(ev,()=>{want=null},{passive:true}));
+group.addEventListener('keydown',e=>{if(!MQ.matches)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+MQ.addEventListener('change',mark);mark();})();

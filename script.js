@@ -4,8 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const isMobile = window.innerWidth < 768 ||
         window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
+    let lenis = null;
     if (typeof Lenis !== "undefined" && !isMobile) {
-        const lenis = new Lenis({
+        lenis = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             direction: "vertical",
@@ -53,17 +54,48 @@ document.addEventListener("DOMContentLoaded", () => {
         trigger.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
+    // El panel de encima se cierra de golpe y el scroll se corrige una sola vez,
+    // en el mismo turno, antes de pintar. Perseguirlo frame a frame durante 0,7 s
+    // hacía que la página bajara y luego volviera a subir.
+    let anchorTimer = 0;
+    function placeTrigger(trigger, y0) {
+        const root = document.documentElement;
+        const sc = document.scrollingElement || root;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        const dy = trigger.getBoundingClientRect().top - y0;
+        if (Math.abs(dy) > 0.5) sc.scrollTop += dy;
+        if (lenis) {
+            lenis.resize();
+            lenis.scrollTo(sc.scrollTop, { immediate: true, force: true });
+        }
+        root.style.scrollBehavior = prev;
+    }
+
     accordions.forEach((acc) => {
         const panel = panelOf(acc);
         setState(acc, !!(panel && panel.classList.contains("open")));
 
         acc.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const isOpen = panelOf(acc).classList.contains("open");
-            // solo cierra las entradas de la MISMA sección (01 / 02 / 03 son independientes)
+            const panel = panelOf(acc);
+            const isOpen = !!(panel && panel.classList.contains("open"));
+            const y0 = acc.getBoundingClientRect().top;
+            const root = document.documentElement;
             const scope = acc.closest("section") || document;
+            root.classList.add("no-anchor");
+            scope.querySelectorAll(".accordion-trigger").forEach((t) => {
+                if (t === acc) return;
+                const p = panelOf(t);
+                if (p) p.classList.remove("grow");
+            });
+            void root.offsetHeight;
             scope.querySelectorAll(".accordion-trigger").forEach((t) => { if (t !== acc) setState(t, false); });
+            if (panel) panel.classList.toggle("grow", !isOpen);
             setState(acc, !isOpen);
+            placeTrigger(acc, y0);
+            clearTimeout(anchorTimer);
+            anchorTimer = setTimeout(() => root.classList.remove("no-anchor"), 750);
         });
     });
 

@@ -1227,7 +1227,7 @@ a.cx1-v:hover{color:var(--acc)}.cx1-v .ar{width:.5em;height:.5em;color:var(--acc
  .cult-st{container-type:size}
  .cult{--hang:max(0px,clamp(20px,3vw,40px) - 16px)}
  .ci0{--w:min(clamp(100px,min(14vw,24svh),230px),34cqh)}
- .ci3{--w:min(clamp(130px,min(19vw,34svh),320px),calc((60cqh + var(--hang) - 32px)/1.17));bottom:calc(-1*var(--hang))}
+ .ci3{--w:min(clamp(130px,min(19vw,34svh),320px),calc((60cqh + var(--hang) - 32px) * 406 / 492));bottom:calc(-1*var(--hang))}
  .ci1{--w:min(clamp(110px,min(15vw,26svh),250px),calc(52cqh/1.29))}
  .ci4{--w:min(clamp(100px,min(13vw,23svh),220px),calc((45cqh + var(--hang) - 32px)/1.2));bottom:calc(-1*var(--hang))}
  .ci2{--w:min(clamp(130px,min(18vw,32svh),300px),calc((54cqh - var(--d2) + var(--hang))/.98))}
