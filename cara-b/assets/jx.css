@@ -3,7 +3,7 @@
 .jx .abody .prose.main figure{margin:0}
 .jx .abody .prose.main figure img{display:block;width:100%;height:auto}
 .jx .abody .prose.main figure+p{margin-top:0}
-/* Tira final con la gramática de la tira final de Music: una fila colgada del lomo, misma altura, ancho según proporción (sin recorte), índice mono 01/0N. En móvil (≤600) las tres apiladas al ancho de la columna, mismo hueco; por encima, una fila cuando caben. */
+/* Tira final: una fila colgada del lomo, misma altura, ancho según proporción (sin recorte), índice mono 01/0N. En Robe, el móvil (≤767) es carrusel; de 768 en adelante sigue la fila. */
 .jx .abody .jx-strip{grid-column:4/-1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--gap);list-style:none;margin:0;padding:0}
 .jx .abody .jx-strip{margin-top:clamp(16px,3vw,48px)}
 .jx .jx-strip>li{flex:var(--ar) 1 calc(var(--ar) * 150px);min-width:0}
@@ -11,7 +11,19 @@
 .jx .jx-strip figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
 .jx .jx-strip .num{color:var(--mute)}
 @media (max-width:820px){.jx .abody .jx-strip{grid-column:1/-1}.jx .jx-strip>li{flex-basis:calc(var(--ar) * 130px)}}
-@media (max-width:600px){.jx.jx-robe .jx-strip>li{flex:1 1 100%}}
+/* t494 · Robe, solo ≤767: carrusel horizontal como Marca, personal. Fotos enteras, misma altura, asoma la siguiente. 768+ no entra aquí. */
+.jx.jx-robe .jx-car-dots{display:none}
+@media (max-width:767px){
+ .jx.jx-robe .abody .jx-strip{flex-wrap:nowrap;align-items:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*var(--pad));padding-right:var(--pad);--armax:1.429;--h:clamp(140px,min(62svh,calc(78vw / var(--armax))),520px)}
+ .jx.jx-robe .jx-strip::-webkit-scrollbar{display:none}
+ .jx.jx-robe .jx-strip>li{flex:0 0 auto;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+ .jx.jx-robe .jx-strip img{height:var(--h);width:auto;max-width:none;aspect-ratio:var(--ar);object-fit:initial;cursor:pointer}
+ .jx.jx-robe .jx-car-dots{grid-column:1/-1;display:flex;gap:18px;margin:2px 0 0;padding:0}
+ .jx.jx-robe .jx-car-dots button{background:none;border:0;padding:8px 0;margin:0;color:var(--mute);font:400 11.5px/1 var(--mono);letter-spacing:.08em;cursor:pointer;border-bottom:1px solid transparent}
+ .jx.jx-robe .jx-car-dots button[aria-current="true"]{color:var(--bone);border-bottom-color:var(--acc)}
+ .jx.jx-robe .jx-car-dots button:focus-visible,.jx.jx-robe .jx-strip:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+}
+@media (prefers-reduced-motion:reduce){.jx.jx-robe .jx-strip{scroll-behavior:auto}}
 /* t367 · justificado SIN guiones solo en el texto íntegro (ensayo); etiquetas, citas, firma y latín quedan en bandera */
 .jx .abody .prose.main.jx-essay>p:not(.p-k):not(.p-l):not(.sig):not(.p-x):not(.rx-lex){text-align:justify;text-align-last:left;-webkit-hyphens:manual;hyphens:manual;text-wrap:pretty;word-spacing:-.02em}
 .jx .abody .prose.main.jx-essay .q-b{text-align:left}
@@ -27,7 +39,7 @@
 .jx-robe .abody .prose.main p.rx-lex+p{margin-top:0}
 /* Robe · cierre: tira → nota de Urban → «Mi álbum favorito…» + salida, como una sola voz final */
 .jx-robe .abody .jx-strip+.prose.note{margin-top:clamp(8px,1.5vw,24px)}
-.jx-robe .abody .jx-strip+.prose.note.rx-urban{margin-top:clamp(40px,5vw,80px)}
+.jx-robe .abody .jx-strip+.prose.note.rx-urban,.jx-robe .abody .jx-strip~.prose.note.rx-urban{margin-top:clamp(40px,5vw,80px)}
 .jx-robe .abody .prose.note.rx-urban+.prose.note.rx-fin{margin-top:clamp(20px,2.4vw,36px)}
 @media (max-width:820px){
  .jx-robe .rx-por{grid-column:1/-1;margin-inline:calc(-1*var(--pad));max-width:none}

@@ -4,8 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const isMobile = window.innerWidth < 768 ||
         window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
+    let lenis = null;
     if (typeof Lenis !== "undefined" && !isMobile) {
-        const lenis = new Lenis({
+        lenis = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             direction: "vertical",
@@ -53,6 +54,40 @@ document.addEventListener("DOMContentLoaded", () => {
         trigger.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
+    // Al abrir o cerrar, el alto de la sección cambia durante 0.7s. Si el panel de
+    // encima se cierra, el encabezado pulsado sube con el documento. Se compensa el
+    // scroll (instantáneo, también si hay scroll suave) para dejar ese encabezado
+    // en el mismo sitio de la pantalla. Un clic de programa (el enlace «Sigue
+    // explorando») no se ancla: ese enlace desplaza a propósito.
+    let pinToken = 0;
+    function holdTrigger(trigger, y0) {
+        const token = ++pinToken;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const sc = document.scrollingElement || document.documentElement;
+        const t0 = performance.now();
+        const dur = reduce ? 48 : 820;
+        const release = () => { if (pinToken === token) pinToken++; };
+        window.addEventListener("wheel", release, { passive: true, once: true });
+        window.addEventListener("touchmove", release, { passive: true, once: true });
+        const step = () => {
+            if (pinToken !== token) return;
+            const dy = trigger.getBoundingClientRect().top - y0;
+            if (Math.abs(dy) > 0.4) {
+                sc.scrollTop += dy;
+                if (lenis) {
+                    lenis.resize();
+                    lenis.scrollTo(sc.scrollTop, { immediate: true, force: true });
+                }
+            }
+        };
+        step();
+        const loop = (now) => {
+            step();
+            if (pinToken === token && now - t0 < dur) requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+    }
+
     accordions.forEach((acc) => {
         const panel = panelOf(acc);
         setState(acc, !!(panel && panel.classList.contains("open")));
@@ -60,10 +95,13 @@ document.addEventListener("DOMContentLoaded", () => {
         acc.addEventListener("click", (ev) => {
             ev.preventDefault();
             const isOpen = panelOf(acc).classList.contains("open");
+            const pin = ev.isTrusted;
+            const y0 = pin ? acc.getBoundingClientRect().top : 0;
             // solo cierra las entradas de la MISMA sección (01 / 02 / 03 son independientes)
             const scope = acc.closest("section") || document;
             scope.querySelectorAll(".accordion-trigger").forEach((t) => { if (t !== acc) setState(t, false); });
             setState(acc, !isOpen);
+            if (pin) holdTrigger(acc, y0);
         });
     });
 

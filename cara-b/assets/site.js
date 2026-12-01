@@ -228,6 +228,28 @@ bs.forEach((b,i)=>b.addEventListener('click',()=>{lock=Date.now()+900;set(i);go(
 let t=0;const mark=()=>{if(Date.now()<lock)return;const x=w.scrollLeft;let k=0,best=1e9;cs.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-cs[0].offsetLeft-x);if(dd<best){best=dd;k=i}});if(w.scrollLeft+w.clientWidth>=w.scrollWidth-4)k=cs.length-1;set(k)};
 w.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(mark)},{passive:true});})();
 
+/* t494 · Mi historia: al bajar la página, la tira avanza 01→05 si todavía no se ha leído entera y el visitante no la ha movido (ni un número, ni teclado, ni foco). Al primer gesto, o cuando se ve la 05, se cancela y no vuelve. prefers-reduced-motion: no avanza sola. La sección no se fija. */
+(()=>{const root=document.querySelector('.tw-sys');const w=root&&root.querySelector('.tw-w');if(!w)return;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const cards=[...w.querySelectorAll('.twc')];const dots=[...root.querySelectorAll('.tw-dots button')];const last=cards[cards.length-1];
+let dead=RM.matches,expect=null,lastSet=w.scrollLeft,primed=false;
+const kill=()=>{dead=true;w.style.scrollSnapType='';w.style.scrollBehavior='';};
+RM.addEventListener&&RM.addEventListener('change',()=>{if(RM.matches)kill()});
+const inStrip=e=>e.target.closest&&e.target.closest('.tw-w,.tw-dots');
+root.addEventListener('focusin',e=>{if(inStrip(e))kill()},true);
+root.addEventListener('keydown',e=>{if(inStrip(e))kill()},true);
+dots.forEach(b=>b.addEventListener('click',kill,true));
+w.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>2)kill()},{passive:true});
+let px=0,py=0,pd=false;
+w.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;pd=true},{passive:true});
+w.addEventListener('pointermove',e=>{if(!pd||dead)return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))kill()},{passive:true});
+w.addEventListener('pointerup',()=>{pd=false},{passive:true});
+w.addEventListener('pointercancel',()=>{pd=false},{passive:true});
+w.addEventListener('scroll',()=>{if(dead)return;if(Math.abs(w.scrollLeft-lastSet)<4)return;if(expect!==null&&Math.abs(w.scrollLeft-expect)<4){lastSet=w.scrollLeft;expect=null;return}kill()},{passive:true});
+if(last&&'IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>=0.85)kill()},{root:w,threshold:[0.85]}).observe(last)}
+addEventListener('scroll',()=>{if(dead||RM.matches)return;const r=w.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;const start=vh*0.82,end=vh*0.28;let p=(start-r.top)/(start-end);if(p<0)p=0;if(p>1)p=1;const max=w.scrollWidth-w.clientWidth;if(max<=8)return;const target=p*max;if(target<=w.scrollLeft+1)return;if(!primed){w.style.scrollSnapType='none';w.style.scrollBehavior='auto';primed=true}expect=target;lastSet=target;w.scrollLeft=target;
+ const x=w.scrollLeft;let k=0,best=1e9,base=cards[0].offsetLeft;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-base-x);if(d<best){best=d;k=i}});if(x+w.clientWidth>=w.scrollWidth-4)k=cards.length-1;dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));
+ if(target>=max-2)kill()},{passive:true});})();
+
 /* t352 · carrusel de tiras finales (.fx-car, ≤820 px): botones 01/0N, tocar = siguiente en bucle, marca la visible. En escritorio no hace nada. */
 (()=>{const u=document.querySelector('.pd-s2 .fx,.pd-s2 .fxm');if(!u)return;
 if(!u.classList.contains('fx-car'))return;const lis=[...u.children].filter(li=>!li.classList.contains('fx-dk')),n=lis.length;if(n<2)return;const MQ=matchMedia('(max-width: 820px)');const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -242,4 +264,22 @@ let t=0;u.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimat
 bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));lis.forEach(li=>li.querySelector('img').addEventListener('click',()=>{if(!MQ.matches)return;const k=cur();go(k===n-1?0:(u.scrollLeft+u.clientWidth>=u.scrollWidth-4&&want===null?0:k+1))}));
 ['touchmove','wheel'].forEach(ev=>u.addEventListener(ev,()=>{want=null},{passive:true}));
 u.addEventListener('keydown',e=>{if(!MQ.matches)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+MQ.addEventListener('change',mark);mark();})();
+
+/* t494 · Robe (solo .jx-robe, ≤767): mismos gestos que Marca, personal. Tocar la foto o 01/0N pasa a la siguiente. Sin avance al hacer scroll. En tablet y escritorio no hace nada. */
+(()=>{const u=document.querySelector('.jx.jx-robe .jx-strip');if(!u)return;const lis=[...u.children].filter(li=>!li.classList.contains('jx-car-nav')),n=lis.length;if(n<2)return;
+const MQ=matchMedia('(max-width: 767px)');const RM=matchMedia('(prefers-reduced-motion: reduce)');
+lis.forEach((li,i)=>{li.id=li.id||('rxc-'+(i+1))});
+const group=document.createElement('div');group.className='jx-car-dots';group.setAttribute('role','group');group.setAttribute('aria-label','Elegir foto');
+const bs=lis.map((li,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','Foto '+(i+1)+' de '+n);b.setAttribute('aria-controls',li.id);group.appendChild(b);return b});
+u.after(group);
+const x0=()=>lis[0].offsetLeft;let want=null;const tgt=i=>Math.min(Math.max(0,lis[i].offsetLeft-x0()),Math.max(0,u.scrollWidth-u.clientWidth));
+const cur=()=>{if(want!==null&&Math.abs(u.scrollLeft-tgt(want))<4)return want;const x=u.scrollLeft;let k=0,b=1e9;lis.forEach((li,i)=>{const d=Math.abs(li.offsetLeft-x0()-x);if(d<b){b=d;k=i}});if(u.scrollLeft+u.clientWidth>=u.scrollWidth-4)k=n-1;return k};
+const go=i=>{if(!MQ.matches)return;i=(i+n)%n;want=i;setTimeout(()=>mark(),0);u.scrollTo({left:Math.max(0,lis[i].offsetLeft-x0()),behavior:RM.matches?'auto':'smooth'})};
+const mark=()=>{const k=cur();bs.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));if(MQ.matches)u.setAttribute('aria-roledescription','carrusel');else{u.removeAttribute('aria-roledescription');u.removeAttribute('tabindex');u.scrollLeft=0;want=null}};
+let t=0;u.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(mark)},{passive:true});
+bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+lis.forEach(li=>{const img=li.querySelector('img');if(!img)return;img.addEventListener('click',()=>{if(!MQ.matches)return;const k=cur();go(k===n-1?0:k+1)})});
+['touchmove','wheel'].forEach(ev=>u.addEventListener(ev,()=>{want=null},{passive:true}));
+group.addEventListener('keydown',e=>{if(!MQ.matches)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
 MQ.addEventListener('change',mark);mark();})();
