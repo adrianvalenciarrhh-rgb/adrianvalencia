@@ -225,10 +225,12 @@ let tm;u.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(mark,60)}
 const go=i=>{const c=cs[i];if(!c)return;w.scrollTo({left:c.offsetLeft-cs[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 let lock=0;const set=k=>bs.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));
 bs.forEach((b,i)=>b.addEventListener('click',()=>{lock=Date.now()+900;set(i);go(i)}));
-let t=0;const mark=()=>{if(Date.now()<lock)return;const x=w.scrollLeft;let k=0,best=1e9;cs.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-cs[0].offsetLeft-x);if(dd<best){best=dd;k=i}});if(w.scrollLeft+w.clientWidth>=w.scrollWidth-4)k=cs.length-1;set(k)};
+let t=0;const mark=()=>{if(Date.now()<lock)return;const x=w.scrollLeft;let k=0,best=1e9;cs.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-cs[0].offsetLeft-x);if(dd<best){best=dd;k=i}});
+ const tail=cs[cs.length-1].getBoundingClientRect(),wr=w.getBoundingClientRect();
+ if(Math.min(wr.right,tail.right)-Math.max(wr.left,tail.left)>=tail.width-8||x+w.clientWidth>=w.scrollWidth-16)k=cs.length-1;set(k)};
 w.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(mark)},{passive:true});})();
 
-/* t497 · Mi historia: al bajar, la tira avanza con calma si no se ha leído entera y el visitante no la ha movido. El recorrido es más largo que el tramo en pantalla: completarlo ahí la haría ir tan rápido como la página. Se cancela con gesto, número, foco o al ver la 05, y no vuelve. prefers-reduced-motion: no avanza sola. No es sticky. */
+/* t498 · Mi historia: al bajar, la tira va del 01 al 05 con el tramo de toda la sección (título, tira, puntos, nota), no solo con los 310 px de la tira. Más lento que la página. Se cancela con gesto, número, foco o al ver la 05, y no vuelve. prefers-reduced-motion: no avanza sola. No es sticky. */
 (()=>{const root=document.querySelector('.tw-sys');const w=root&&root.querySelector('.tw-w');if(!w)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');const cards=[...w.querySelectorAll('.twc')];const dots=[...root.querySelectorAll('.tw-dots button')];const last=cards[cards.length-1];
 let dead=RM.matches,expect=null,lastSet=w.scrollLeft,primed=false;
@@ -246,16 +248,20 @@ w.addEventListener('pointerup',()=>{pd=false},{passive:true});
 w.addEventListener('pointercancel',()=>{pd=false},{passive:true});
 w.addEventListener('scroll',()=>{if(dead)return;if(Math.abs(w.scrollLeft-lastSet)<4)return;if(expect!==null&&Math.abs(w.scrollLeft-expect)<4){lastSet=w.scrollLeft;expect=null;return}kill()},{passive:true});
 if(last&&'IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>=0.85)kill()},{root:w,threshold:[0.85]}).observe(last)}
-let raf=0;
-const drive=()=>{raf=0;if(dead||RM.matches)return;const r=w.getBoundingClientRect(),vh=innerHeight;
- if(r.bottom<vh*0.2||r.top>vh*0.88)return;
+const sec=root.closest('section')||root;let raf=0,seenY=scrollY;
+const drive=()=>{raf=0;const dy=Math.max(0,scrollY-seenY);seenY=scrollY;if(dead||RM.matches)return;const s=sec.getBoundingClientRect(),vh=innerHeight;
+ if(s.top>vh||s.bottom<0)return;
  const max=w.scrollWidth-w.clientWidth;if(max<=8)return;
- const travel=vh*2.4;let p=(vh*0.8-r.top)/travel;if(p<=0)return;if(p>1)p=1;
- const target=p*max;if(target<=w.scrollLeft+0.5)return;
+ const start=vh*0.82,end=vh*0.16-s.height,travel=start-end;if(travel<1)return;
+ let p=(start-s.top)/travel;if(p<=0)return;if(p>1)p=1;
+ let target=p*max;if(dy>0)target=Math.min(target,w.scrollLeft+dy);if(target<=w.scrollLeft+0.5)return;
  if(!primed){w.style.scrollSnapType='none';w.style.scrollBehavior='auto';primed=true}
  expect=target;lastSet=target;w.scrollLeft=target;
- const x=w.scrollLeft;let k=0,best=1e9,base=cards[0].offsetLeft;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-base-x);if(d<best){best=d;k=i}});if(x+w.clientWidth>=w.scrollWidth-4)k=cards.length-1;dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));
- if(target>=max-2)kill()};
+ const x=w.scrollLeft;let k=0,best=1e9,base=cards[0].offsetLeft;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-base-x);if(d<best){best=d;k=i}});
+ const tail=cards[cards.length-1].getBoundingClientRect(),wr=w.getBoundingClientRect();
+ if(Math.min(wr.right,tail.right)-Math.max(wr.left,tail.left)>=tail.width-8||x+w.clientWidth>=w.scrollWidth-16)k=cards.length-1;
+ dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));
+ if(w.scrollLeft>=max-2){dead=true;w.style.scrollSnapType='';w.style.scrollBehavior='';w.scrollLeft=max}};
 addEventListener('scroll',()=>{if(dead||RM.matches||raf)return;raf=requestAnimationFrame(drive)},{passive:true});})();
 
 /* t352 · carrusel de tiras finales (.fx-car, ≤820 px): botones 01/0N, tocar = siguiente en bucle, marca la visible. En escritorio no hace nada. */
