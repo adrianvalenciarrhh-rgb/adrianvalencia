@@ -1768,3 +1768,9 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 @media (min-width:1101px){
 .pd-v2 .pd-hero-crop img{aspect-ratio:1080/1372;object-fit:cover;object-position:top}
 }
+
+/* Music (solo .pd-mus, ≥1101 px): la portada horizontal pasa de 7 a 6 columnas (alinea con el dek) y la nota queda en cols. 8–11, con una columna de aire respecto a la imagen y otra respecto al borde derecho, como en Mi vida y Marca, personal. Sin recorte. Tableta y móvil no cambian. */
+@media (min-width:1101px){
+.pd-v2.pd-mus .pd-cov>.pd-hero-s{grid-column:1/span 6}
+.pd-v2.pd-mus .pd-cov>.pd-hero-s:not(.pd-hero-v)+.pd-side{grid-column:8/span 4;padding-left:0}
+}
