@@ -1,0 +1,114 @@
+/* Marca, personal — variantes de vista previa (Tríptico · Se abre · Silencio). Solo las cargan /work/personas/triptico|se-abre|silencio/. Borrar este archivo y esas carpetas al elegir. */
+
+/* ---- barra de variantes (solo existe en las variantes) ---- */
+.mv-bar{position:absolute;top:84px;left:0;right:0;margin-inline:auto;display:flex;flex-wrap:wrap;gap:6px 24px;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.mv-bar a{color:var(--mute);padding:6px 0;transition:color .3s}
+.mv-bar a:hover,.mv-bar a:focus-visible{color:var(--bone)}
+.mv-bar a[aria-current]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:.45em;text-decoration-thickness:1px}
+.mv-bar-end{position:static;margin-top:clamp(72px,8vw,120px);margin-bottom:-24px}
+
+/* ---- portada común: texto abajo, alineado con la meta (col. 8), la pregunta de la nota a su línea ---- */
+.mv-page .pd-side .prose p:not(.m3-q){color:var(--mute)}
+.mv-page .m3-q{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.12;letter-spacing:-.005em;color:var(--bone);margin-top:22px}
+@media (min-width:1101px){.pd-v2.mv-page .pd-hero-v+.pd-side{grid-column:8/span 5}}
+
+/* ---- cuerpo común ---- */
+.mv-page .m3{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(112px,12vw,200px)}
+.mv-page .m3 p{font-size:17px;line-height:1.8;margin:0}
+.mv-page .m3 p+p{margin-top:1.1em}
+.mv-page .m3 em{font-family:var(--serif);font-style:italic;font-size:1.16em;line-height:1.3;color:inherit}
+.mv-page .m3 strong{font-weight:600}
+.mv-page .m3 .m3-h{margin:0;font-weight:300;font-family:var(--sans);color:var(--bone)}
+.mv-page .m3-q,.mv-page .m3 .m3-h,.mv-page .m3 .p-cl{text-wrap:balance}
+.mv-page .m3 .p-cl{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,2.3vw,34px);line-height:1.24;color:var(--bone);margin-top:0}
+.mv-page .m3 .p-cl em{font:inherit;color:inherit}
+.mv-page .m3-f{margin:0}
+.mv-page .m3-f img{display:block}
+@media (max-width:820px){.mv-page .m3{margin-top:96px}}
+
+/* ======================= 1 · TRÍPTICO ======================= */
+.mv-triptico .t-row{grid-column:4/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,3.2vw,56px);align-items:stretch;--h:clamp(220px,22vw,340px)}
+.mv-triptico .t-col{display:flex;flex-direction:column;min-width:0}
+.mv-triptico .t-col .m3-h{font-size:clamp(44px,4.4vw,72px);line-height:.95;letter-spacing:-.035em;margin-bottom:clamp(28px,2.6vw,40px)}
+.mv-triptico .t-tx p{font-size:16px;line-height:1.75}
+.mv-triptico .t-col .m3-f{margin-top:auto;padding-top:clamp(56px,5vw,88px)}
+.mv-triptico .t-col .m3-f img{height:var(--h);width:auto;max-width:none}
+.mv-triptico .t-out{grid-column:4/-1;margin-top:clamp(160px,16vw,260px)}
+.mv-triptico .t-ask{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,4.6vw,76px);line-height:1.04;letter-spacing:-.01em;max-width:12em}
+.mv-triptico .t-end{margin-top:clamp(28px,2.4vw,40px);max-width:34em}
+.mv-triptico .t-end p:first-child{color:var(--mute)}
+.mv-triptico .t-end .p-cl{margin-top:clamp(96px,9vw,150px)}
+@media (min-width:821px) and (max-width:1100px){
+ .mv-triptico .t-row{grid-column:1/-1;--h:clamp(230px,28vw,310px)}
+ .mv-triptico .t-out{grid-column:1/-1}
+}
+/* móvil: cada verbo lleva su foto a la derecha, a la misma altura; las tres forman una columna al borde derecho */
+@media (max-width:820px){
+ .mv-triptico .t-row{grid-column:1/-1;grid-template-columns:1fr;row-gap:clamp(80px,22vw,112px);--h:clamp(150px,46vw,290px)}
+ .mv-triptico .t-col{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h f" "tx tx";align-items:end;column-gap:20px}
+ .mv-triptico .t-col .m3-h{grid-area:h;font-size:clamp(54px,16vw,92px);margin:0;padding-bottom:2px}
+ .mv-triptico .t-col .m3-f{grid-area:f;padding:0;margin:0;justify-self:end}
+ .mv-triptico .t-tx{grid-area:tx;margin-top:28px}
+ .mv-triptico .t-tx p{font-size:16.5px}
+ .mv-triptico .t-out{grid-column:1/-1;margin-top:clamp(120px,32vw,168px)}
+ .mv-triptico .t-ask{font-size:clamp(40px,11.4vw,64px)}
+ .mv-triptico .t-end .p-cl{margin-top:80px}
+}
+
+/* ======================= 2 · SE ABRE ======================= */
+.mv-se-abre .a-tx{max-width:34em}
+.mv-se-abre .a-b .m3-h{font-size:var(--vs);line-height:1;letter-spacing:-.03em;margin-bottom:clamp(24px,2.2vw,36px)}
+.mv-se-abre .a-b .m3-f{padding-top:clamp(56px,5vw,88px)}
+.mv-se-abre .a-ser{grid-column:7/span 5;--vs:clamp(32px,2.6vw,40px)}
+.mv-se-abre .a-ser .m3-f img{width:min(100%,300px);height:auto}
+.mv-se-abre .a-dar{grid-column:6/span 6;margin-top:clamp(140px,13vw,220px);--vs:clamp(40px,3.6vw,56px)}
+.mv-se-abre .a-dar .m3-f img{width:min(100%,380px);height:auto}
+.mv-se-abre .a-estar{grid-column:4/span 7;margin-top:clamp(140px,13vw,220px);--vs:clamp(52px,4.8vw,78px)}
+.mv-se-abre .a-estar .m3-f img{width:min(100%,470px);height:auto}
+.mv-se-abre .a-out{grid-column:1/-1;margin-top:clamp(180px,17vw,280px);display:grid;grid-template-columns:subgrid}
+.mv-se-abre .a-ask{grid-column:1/-1;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(46px,6.4vw,108px);line-height:1;letter-spacing:-.015em}
+.mv-se-abre .a-end{grid-column:4/span 6;margin-top:clamp(36px,3.2vw,52px)}
+.mv-se-abre .a-end p:first-child{color:var(--mute)}
+.mv-se-abre .a-end .p-cl{margin-top:clamp(110px,10vw,170px)}
+@media (min-width:821px) and (max-width:1100px){
+ .mv-se-abre .a-ser{grid-column:6/span 7}.mv-se-abre .a-dar{grid-column:5/span 8}.mv-se-abre .a-estar{grid-column:3/span 9}
+ .mv-se-abre .a-end{grid-column:3/span 8}
+}
+@media (max-width:820px){
+ .mv-se-abre .a-b,.mv-se-abre .a-out,.mv-se-abre .a-ask,.mv-se-abre .a-end{grid-column:1/-1}
+ .mv-se-abre .a-ser{padding-left:22%;--vs:30px}
+ .mv-se-abre .a-dar{padding-left:11%;margin-top:112px;--vs:40px}
+ .mv-se-abre .a-estar{padding-left:0;margin-top:112px;--vs:54px}
+ .mv-se-abre .a-ser .m3-f img{width:min(78%,300px)}.mv-se-abre .a-dar .m3-f img{width:min(84%,380px)}.mv-se-abre .a-estar .m3-f img{width:min(68%,470px)}
+ .mv-se-abre .a-out{margin-top:140px}
+ .mv-se-abre .a-ask{font-size:clamp(42px,11.6vw,64px)}
+ .mv-se-abre .a-end .p-cl{margin-top:88px}
+}
+
+/* ======================= 3 · SILENCIO ======================= */
+.mv-silencio .sl-b{grid-column:4/span 6;max-width:34em}
+.mv-silencio .sl-b+.sl-b,.mv-silencio .m3-f+.sl-b{margin-top:clamp(88px,8vw,128px)}
+.mv-silencio .sl-b .m3-h{font-size:clamp(30px,2.6vw,40px);line-height:1;letter-spacing:-.03em;margin-bottom:clamp(22px,2vw,30px)}
+.mv-silencio .m3-f{grid-column:4/span 6;margin-top:clamp(88px,8vw,128px)}
+.mv-silencio .sl-pies img{width:min(100%,340px);height:auto}
+.mv-silencio .sl-gym img{width:min(100%,330px);height:auto}
+.mv-silencio .sl-tat{margin-top:0}
+.mv-silencio .sl-tat img{width:min(100%,400px);height:auto}
+.mv-silencio .sl-ask{grid-column:4/-1;min-height:84vh;display:flex;align-items:center}
+.mv-silencio .sl-ask .m3-h{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(44px,5.2vw,88px);line-height:1.02;letter-spacing:-.012em;max-width:11em}
+.mv-silencio .sl-end{grid-column:4/span 6;margin-top:clamp(40px,3.4vw,56px);max-width:34em}
+.mv-silencio .sl-end p:first-child{color:var(--mute)}
+.mv-silencio .sl-end .p-cl{margin-top:clamp(110px,10vw,170px)}
+@media (min-width:821px) and (max-width:1100px){
+ .mv-silencio .sl-b,.mv-silencio .m3-f,.mv-silencio .sl-end{grid-column:3/span 8}.mv-silencio .sl-ask{grid-column:3/-1}
+}
+@media (max-width:820px){
+ .mv-silencio .sl-b,.mv-silencio .m3-f,.mv-silencio .sl-ask,.mv-silencio .sl-end{grid-column:1/-1}
+ .mv-silencio .sl-b+.sl-b,.mv-silencio .m3-f+.sl-b{margin-top:88px}
+ .mv-silencio .m3-f{margin-top:72px}
+ .mv-silencio .sl-ask{min-height:72svh}
+ .mv-silencio .sl-ask .m3-h{font-size:clamp(42px,11.4vw,60px)}
+ .mv-silencio .sl-pies img{width:min(68%,340px)}.mv-silencio .sl-gym img{width:min(62%,330px)}.mv-silencio .sl-tat img{width:min(84%,400px)}
+ .mv-silencio .sl-end .p-cl{margin-top:88px}
+}
+@media (prefers-reduced-motion:reduce){.mv-bar a{transition:none}}

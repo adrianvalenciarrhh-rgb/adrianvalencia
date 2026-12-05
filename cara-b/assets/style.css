@@ -1763,3 +1763,16 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 /* R1 A3: encuadre de Mi vida en el índice (se ve el retrato entero) */.pc-low img{object-position:50% 70%}
 
 /* R1 B11 · OPCIONAL Y AISLABLE: «Cara A →» del pie un punto más claro (borrar esta línea para volver atrás) */.fl b{color:#6a655e}
+
+/* Mi historia (escritorio): el carril de tarjetas desborda a sangre hacia la izquierda y la tarjeta saliente se desvanece en lugar de cortarse en seco en la col. 4. En reposo la primera tarjeta no se mueve (scroll-padding). El desvanecido baja a 32 px en 821–1000 px para no pisar .tw-note. */
+@media (min-width:821px){
+.tw-sys .tw-w{--bleed:clamp(32px,calc(9vw - 40px),130px);margin-left:calc(-1*var(--bleed));padding-left:var(--bleed);scroll-padding-left:var(--bleed);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--bleed));mask-image:linear-gradient(90deg,transparent 0,#000 var(--bleed))}
+}
+
+/* Mi vida: portada con recorte suave del suelo (solo ≥1101 px; deja ~50 px de suelo bajo el niño; el niño termina en y≈1277 de 1468 px) y frase destacada alineada con la meta (col. 8). Texto abajo, como antes. */
+.pd-v2 .pd-side .pd-q{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.12;letter-spacing:-.005em;color:var(--bone);margin:0 0 18px}
+.pd-v2 .pd-side .pd-q+p{margin-top:0;color:var(--mute)}
+@media (min-width:1101px){
+.pd-v2 .pd-hero-crop img{aspect-ratio:1080/1372;object-fit:cover;object-position:top}
+.pd-v2 .pd-hero-crop+.pd-side{grid-column:8/span 5}
+}
