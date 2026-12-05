@@ -1763,3 +1763,8 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 /* R1 A3: encuadre de Mi vida en el índice (se ve el retrato entero) */.pc-low img{object-position:50% 70%}
 
 /* R1 B11 · OPCIONAL Y AISLABLE: «Cara A →» del pie un punto más claro (borrar esta línea para volver atrás) */.fl b{color:#6a655e}
+
+/* Mi vida: portada con recorte suave del suelo (solo ≥1101 px; deja ~50 px de suelo bajo el niño; el niño termina en y≈1277 de 1468 px). Sin recortar en móvil ni tableta. */
+@media (min-width:1101px){
+.pd-v2 .pd-hero-crop img{aspect-ratio:1080/1372;object-fit:cover;object-position:top}
+}
