@@ -1,0 +1,36 @@
+/* t528 — variantes de lectura de Mi vida (vista previa, noindex). Todo acotado a body.t528. */
+.t528 .vb{position:absolute;top:84px;left:0;right:0;margin-inline:auto;display:flex;flex-wrap:wrap;gap:4px 22px;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.t528 .vb a{color:var(--mute);padding:6px 0;transition:color .3s}
+.t528 .vb a:hover,.t528 .vb a:focus-visible{color:var(--bone)}
+.t528 .vb a[aria-current]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:.45em}
+@media (max-width:600px){.t528 .vb{top:76px;gap:2px 16px}}
+
+/* L1 · Respiración (también base de L2 y L3): la voz de la nota de portada vuelve en los tres giros del texto */
+.t528-r .prose-pd p.mv-v{font:300 clamp(22px,2vw,32px)/1.3 var(--sans);letter-spacing:-.012em;color:var(--bone);text-wrap:pretty;max-width:24em}
+.t528-r .prose-pd p.mv-v+p{margin-top:1.5em}
+.t528-r .prose-pd p.mv-coda{margin-top:1.6em}
+.t528-r .prose-pd .mv-cita{font-family:"Archivo It",var(--sans);font-style:italic;color:var(--bone)}
+.t528-r.t528-l1 .prose-pd p.mv-v+p.p-r,.t528-r.t528-l3 .prose-pd p.mv-v+p.p-r{margin-top:28px}
+.t528-l1 .prose-pd p.p-r,.t528-l3 .prose-pd p.p-r{color:var(--bone)}
+.t528-l1 .prose-pd p.p-r+p.p-r,.t528-l3 .prose-pd p.p-r+p.p-r{margin-top:14px}
+
+/* L2 · Razones: las cinco razones como carrusel de frases, a tu ritmo (deslizar), sin avance automático */
+.t528-l2 .pd-g>.mv-rz{grid-column:4/-1;margin:36px calc(-1*var(--pad)) 0 0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-right:var(--pad)}
+.t528-l2 .pd-g>.mv-rz::-webkit-scrollbar{display:none}
+.t528-l2 .pd-g>.mv-rz:focus-visible{outline:1px solid var(--acc);outline-offset:6px}
+.t528-l2 .mv-rz p.p-r{flex:0 0 clamp(250px,23vw,350px);scroll-snap-align:start;border-top:1px solid var(--line2);padding:20px clamp(24px,2.4vw,40px) 0 0;margin:0;font:300 clamp(24px,2.2vw,34px)/1.2 var(--sans);letter-spacing:-.015em;color:var(--bone);text-wrap:balance}
+.t528-l2 .mv-rz p.p-r:first-child{border-top-color:var(--acc)}
+.t528-l2 .pd-g>.mv-rz+.prose{margin-top:56px}
+@media (max-width:820px){.t528-l2 .pd-g>.mv-rz{grid-column:1/-1}.t528-l2 .mv-rz p.p-r{flex-basis:74vw}}
+
+/* L3 · Revelado: el párrafo del camino (conocerme → quererme) se enciende palabra a palabra con TU scroll */
+.t528-l3 .prose-pd p.mv-rev{font:300 clamp(20px,1.7vw,27px)/1.42 var(--sans);letter-spacing:-.01em;color:var(--bone);max-width:30em}
+.js .t528-l3 .mv-rev .w{opacity:.2;transition:opacity .5s}
+.js .t528-l3 .mv-rev .w.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.js .t528-l3 .mv-rev .w{opacity:1}}
+
+/* F · Ficha mantra: fuera las etiquetas de plantilla (siguen para lectores de pantalla); quedan los tres valores como un mantra */
+.t528-f .pd-ah .meta.mv-m{display:block;margin-top:6px;max-width:22em}
+.t528-f .meta.mv-m>div{display:inline}
+.t528-f .meta.mv-m dd{display:inline;font:300 clamp(22px,2vw,32px)/1.3 var(--sans);letter-spacing:-.012em;color:var(--bone)}
+.t528-f .meta.mv-m>div+div::before{content:" "}
