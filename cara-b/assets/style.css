@@ -1802,3 +1802,8 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 
 /* Music: aire entre «He tratado temas como…» y las 4 publicaciones. 12 px era demasiado justo. 40 px es el ritmo de bloque de la página (p.pt, foto y prosa). 88 px (imagen→«Análisis», «sensibilidad»→«En directo») es separación de sección y aquí partiría el intro de su lista. */
 .pd-v2.pd-mus .pd-an-r{margin-top:40px}
+
+/* Mi vida — L1, solo escritorio (≥1101): entre las cinco razones, el mismo interlineado que una frase de varias líneas (sin hueco de párrafo). En ≤1100 se mantiene el aire de 14 px: en móvil «Presenciar la dulzura…» ocupa dos líneas y, sin ese hueco, se confundiría con dos razones. */
+@media (min-width:1101px){
+.pd-v2 .prose-pd p.p-r+p.p-r{margin-top:0}
+}
