@@ -11,7 +11,20 @@ function aim(){const im=d.querySelector('.hp-k img'),hn=d.querySelector('.h-name
  const fs=parseFloat(getComputedStyle(hn).fontSize),cx=(aim.c||(aim.c=d.createElement('canvas').getContext('2d')));cx.font=fs+'px Anton';const cap=cx.measureText('N').actualBoundingBoxAscent||fs*.735;
  const hb=he.getBoundingClientRect(),W=hb.width,capTop=bl.getBoundingClientRect().bottom-hb.top-cap,hd=d.querySelector('.hd-in'),Ht=(hd?hd.offsetHeight:72)+4,mob=W<=600;
  const N=546,AX=495,s=mob?Math.max(W/994,Math.min(capTop/N,(W-20)/355)):Math.max(W/994,capTop/N,(capTop-Ht)/(N-106)),z=1024*s;
- im.style.cssText='width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;left:'+(W/2-AX*s).toFixed(1)+'px;top:'+(capTop-N*s).toFixed(1)+'px';im.parentNode.style.transformOrigin='50% '+(capTop-(N-441)*s).toFixed(1)+'px';}
+ im.style.cssText='width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;left:'+(W/2-AX*s).toFixed(1)+'px;top:'+(capTop-N*s).toFixed(1)+'px';im.parentNode.style.transformOrigin='50% '+(capTop-(N-441)*s).toFixed(1)+'px';
+ /* Referencias para colocar los textos de la portada fuera del rostro: orejas (x=252 y 705 en portada-bn) y bordes del nombre. Distancias en px a los bordes de la caja útil de la portada (.hero-ui sin su relleno). */
+ const ui=he.querySelector('.hero-ui'),st=he.style;if(ui){const ub=ui.getBoundingClientRect(),uc=getComputedStyle(ui),cl=ub.left+parseFloat(uc.paddingLeft),cr=ub.right-parseFloat(uc.paddingRight),wm=hn.querySelector('.wm');
+  if(wm){const r=wm.getBoundingClientRect();st.setProperty('--nm-l',(r.left-cl).toFixed(1)+'px');st.setProperty('--nm-ri',(cr-r.right).toFixed(1)+'px')}
+  st.setProperty('--ear-l',(hb.left+W/2-243*s-cl).toFixed(1)+'px');st.setProperty('--ear-ri',(cr-(hb.left+W/2+210*s)).toFixed(1)+'px');
+  /* Esquina superior derecha de la última A de VALENCIA: borde derecho de su celda menos 0,093 em (hombro de la A en Anton; medido en píxeles, error ≤1 px). */
+  const ln=hn.querySelectorAll('.nl .ni'),tn=ln.length&&ln[ln.length-1].firstChild;
+  if(tn&&tn.length){const rg=d.createRange();rg.setStart(tn,tn.length-1);rg.setEnd(tn,tn.length);st.setProperty('--ga-ri',(cr-(rg.getBoundingClientRect().right-.093*fs)).toFixed(1)+'px')}
+  /* Esquina superior izquierda de la A de ADRIÁN: borde izquierdo de su celda más 0,099 em (hombro de la A en Anton; se calibra en píxeles). */
+  const fn=ln.length&&ln[0].firstChild;
+  if(fn&&fn.length){const rg=d.createRange();rg.setStart(fn,0);rg.setEnd(fn,1);st.setProperty('--ga-l',(rg.getBoundingClientRect().left+.099*fs-cl).toFixed(1)+'px')}
+  /* Play reel: a la altura de «Cara A →» de la cabecera; sin ese enlace (≤1100 px), pegado al margen derecho. */
+  const ca=d.querySelector('.hd-meta .hd-a'),rl=d.querySelector('.h-reel');
+  if(rl){st.setProperty('--ca-l',(ca&&ca.getClientRects().length?ca.getBoundingClientRect().left-cl:cr-cl-rl.getBoundingClientRect().width).toFixed(1)+'px')}}}
 function fit(){fits.forEach(el=>{const wm=el.querySelector('.wm');if(!wm)return;
  if(el.dataset.lines){const ls=el.querySelectorAll('.nl');if(innerWidth<=+el.dataset.lines){el.style.fontSize='';const box=el.parentNode,cs=getComputedStyle(box),cw=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);ls.forEach(l=>{l.style.fontSize='100px';const w=l.firstChild.getBoundingClientRect().width;l.style.fontSize=(100*cw/w*.995).toFixed(2)+'px'});return}ls.forEach(l=>l.style.fontSize='')}el.style.fontSize='100px';const w=wm.getBoundingClientRect().width;let cw=el.clientWidth||0;const pw=el.parentNode&&el.parentNode.clientWidth;if(pw&&(!cw||cw>pw))cw=pw;if(!w||!cw)return;let fs=Math.min(100*cw/w*.995,+el.dataset.max||1000);if(el.dataset.maxh){const h=wm.getBoundingClientRect().height*fs/100,mh=innerHeight*el.dataset.maxh;if(h>mh)fs*=mh/h}el.style.fontSize=fs.toFixed(2)+'px';});}
 fit();aim();d.fonts&&d.fonts.ready.then(()=>{fit();aim()});let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();aim()},80)});
