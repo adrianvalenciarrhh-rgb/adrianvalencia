@@ -1809,3 +1809,14 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 @media (max-width:1100px){
 .pd-v2 .prose-pd p.p-r .p-r-l{display:inline}
 }
+
+/* Portada de Cara B (escritorio y tableta apaisada): los textos salen del rostro. Las variables --ear-l, --ear-ri, --nm-l y --nm-ri las calcula aim() en site.js (px hasta las orejas y los bordes del nombre, medidos desde la caja útil de la portada). */
+/* B · Gancho abajo, utilidades arriba: la frase queda sola sobre el nombre; estado y reel suben a la esquina superior derecha, bajo la cabecera, donde ya viven los enlaces. */
+@media (min-width:821px) and (orientation:landscape),(min-width:1101px){
+.home .hero-ui{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+.home .hero-ui .h-blk{display:contents}
+.home .hero-ui .h-st{grid-column:1/-1;grid-row:1;justify-self:end;align-self:start;margin-top:14px}
+.home .hero-ui .h-reel{grid-column:1/-1;grid-row:2;justify-self:end;align-self:start;margin-top:12px}
+.home .hero-ui .h-mbio{grid-column:1/-1;grid-row:4;justify-self:end;margin-right:var(--nm-ri,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(11rem,calc(var(--ear-ri,38vw) - var(--nm-ri,0px) - 52px))}
+.home .hero-ui .h-name{grid-row:5}
+}
