@@ -1809,3 +1809,14 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 @media (max-width:1100px){
 .pd-v2 .prose-pd p.p-r .p-r-l{display:inline}
 }
+
+/* Portada de Cara B (escritorio y tableta apaisada): los textos salen del rostro. Las variables --ear-l, --ear-ri, --nm-l y --nm-ri las calcula aim() en site.js (px hasta las orejas y los bordes del nombre, medidos desde la caja útil de la portada). */
+/* C · Margen del nombre: el bloque se apoya sobre la A de ADRIÁN, a su misma línea de margen, en el lado de la valla; una sombra lateral muy suave sostiene la lectura sobre la trama. */
+@media (min-width:1101px) and (max-width:2299px){
+.home .hero-ui .h-blk{grid-column:1/-1;justify-self:start;margin-left:var(--nm-l,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(11rem,calc(var(--ear-l,38vw) - var(--nm-l,0px) - 52px))}
+.home .hp-fx{background:linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.2) 18%,transparent 36%),linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.08) 12%,transparent 24%,transparent 60%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.5) 100%),linear-gradient(270deg,rgba(0,0,0,.3) 0,transparent 45%)}
+}
+/* C en tableta apaisada (821–1100) y en pantallas ≥2300 px: a la izquierda no queda hueco entre el nombre y la oreja (la cara llena casi todo el ancho, o el nombre se estrecha); el bloque pasa a la derecha, como en A. */
+@media (min-width:821px) and (max-width:1100px) and (orientation:landscape),(min-width:2300px){
+.home .hero-ui .h-blk{grid-column:1/-1;justify-self:end;margin-right:var(--nm-ri,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(11rem,calc(var(--ear-ri,38vw) - var(--nm-ri,0px) - 52px))}
+}
