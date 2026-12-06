@@ -1783,9 +1783,15 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 
 /* Mi vida — L1 Respiración: la voz de la nota de portada (Archivo 300) vuelve en los giros del texto — la tesis («Nacemos y morimos…»), la coda («— qué menos…») y, de «Y qué bonita…», solo el gancho «Cuántas razones para vivir.» (el resto de esa frase sigue en cuerpo). Las dos citas, en cursiva natural (Archivo It), porque son voz ajena. Las razones ganan un poco de aire. */
 .pd-v2 .prose-pd p.mv-v,.pd-v2 .prose-pd span.mv-v{font:300 clamp(22px,2vw,32px)/1.3 var(--sans);letter-spacing:-.012em;color:var(--bone);text-wrap:pretty;max-width:24em}
-.pd-v2 .prose-pd span.mv-v{display:block;margin-top:.65em}
+.pd-v2 .prose-pd span.mv-v{display:block;margin-top:1.6em}
 .pd-v2 .prose-pd p.mv-v+p{margin-top:1.5em}
 .pd-v2 .prose-pd p.mv-coda{margin-top:1.6em}
 .pd-v2 .prose-pd .mv-cita{font-family:"Archivo It",var(--sans);font-style:italic;color:var(--bone)}
-.pd-v2 .prose-pd p:has(>.mv-v)+p.p-r{margin-top:28px}
+.pd-v2 .prose-pd p:has(>.mv-v)+p.p-r{margin-top:1.5em}
 .pd-v2 .prose-pd p.p-r+p.p-r{margin-top:14px}
+
+/* Mi vida — en ≤1100 px (móvil y tableta, donde imagen y nota ya van apiladas): la nota de portada va encima de la imagen; después la imagen; después «Nacemos…». 40 px entre nota e imagen y entre imagen y el texto. Escritorio ≥1101 no cambia: la nota abajo a la derecha es decisión firme. */
+@media (max-width:1100px){
+.pd-v2 .pd-cov:has(.pd-hero-crop){row-gap:40px}
+.pd-v2 .pd-cov:has(.pd-hero-crop)>.pd-side{order:-1;margin-top:0}
+}
