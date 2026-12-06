@@ -1,0 +1,10 @@
+/* t538 — barra de vista previa (noindex). Acotado a body.t538. */
+.t538 .vb{position:absolute;top:84px;left:0;right:0;margin-inline:auto;display:flex;flex-wrap:wrap;gap:4px 22px;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.t538 .vb a{color:var(--mute);padding:6px 0;transition:color .3s}
+.t538 .vb a:hover,.t538 .vb a:focus-visible{color:var(--bone)}
+.t538 .vb a[aria-current]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:.45em}
+@media (max-width:600px){.t538 .vb{top:76px;gap:2px 16px}}
+/* A: mantiene 14 px entre razones en todos los anchos (como t537). */
+@media (min-width:1101px){
+body.t538-a.pd-v2 .prose-pd p.p-r+p.p-r{margin-top:14px}
+}
