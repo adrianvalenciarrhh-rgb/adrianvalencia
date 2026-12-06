@@ -1,0 +1,25 @@
+
+/* D · Gancho al extremo de la A: la frase abajo, con su borde derecho en la esquina superior derecha de la última A de VALENCIA (--ga-ri); «Play reel» bajo «Cara A →» de la cabecera (--ca-l); el estado, en la línea base a la izquierda, apoyado sobre la A de ADRIÁN y con el mismo cuerpo que la frase, más apagado. Sin punto verde. */
+@media (min-width:821px) and (orientation:landscape),(min-width:1101px){
+body.t548-d .hero-ui{grid-template-rows:auto minmax(0,1fr) auto auto}
+body.t548-d .hero-ui .h-blk{display:contents}
+body.t548-d .hero-ui .h-reel{grid-column:1/-1;grid-row:1;justify-self:start;align-self:start;margin-top:-8px;margin-left:min(var(--ca-l,100%),calc(100% - 11.2rem))}
+body.t548-d .hero-ui .h-st{grid-column:1/span 5;grid-row:3;justify-self:start;align-self:end;margin-left:var(--nm-l,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(8rem,calc(var(--ear-l,38vw) - var(--nm-l,0px) - 40px));font:400 clamp(12.5px,1.08vw,15.5px)/1.6 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 22px rgba(0,0,0,.4)}
+body.t548-d .hero-ui .h-mbio{grid-column:6/-1;grid-row:3;justify-self:end;align-self:end;margin-right:var(--ga-ri,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(10rem,calc(var(--ear-ri,38vw) - var(--ga-ri,0px) - 36px))}
+body.t548-d .hero-ui .h-name{grid-row:4}
+body.t548-d .hp-fx{background:linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.16) 16%,transparent 32%),linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.08) 12%,transparent 24%,transparent 60%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.5) 100%),linear-gradient(270deg,rgba(0,0,0,.3) 0,transparent 45%)}
+}
+@media (min-width:821px) and (max-width:1279px) and (orientation:landscape),(min-width:1101px) and (max-width:1279px){
+body.t548-d .hero-ui .h-st{font-size:max(14px,1.08vw)}
+}
+
+
+/* E · Estado bajo el reel: como D, pero «Abierto a oportunidades» va justo debajo de «Play reel», en la esquina superior derecha, con su estilo pequeño de antes (sin punto verde). */
+@media (min-width:821px) and (orientation:landscape),(min-width:1101px){
+body.t548-e .hero-ui{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+body.t548-e .hero-ui .h-blk{display:contents}
+body.t548-e .hero-ui .h-reel{grid-column:1/-1;grid-row:1;justify-self:start;align-self:start;margin-top:-8px;margin-left:min(var(--ca-l,100%),calc(100% - 11.2rem))}
+body.t548-e .hero-ui .h-st{grid-column:1/-1;grid-row:2;justify-self:start;align-self:start;margin-top:12px;margin-left:min(var(--ca-l,100%),calc(100% - 11.2rem));color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.35)}
+body.t548-e .hero-ui .h-mbio{grid-column:1/-1;grid-row:4;justify-self:end;align-self:end;margin-right:var(--ga-ri,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(10rem,calc(var(--ear-ri,38vw) - var(--ga-ri,0px) - 36px))}
+body.t548-e .hero-ui .h-name{grid-row:5}
+}
