@@ -1789,7 +1789,8 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 .pd-v2 .prose-pd p.mv-coda{margin-top:1.6em}
 .pd-v2 .prose-pd .mv-cita{font-family:"Archivo It",var(--sans);font-style:italic;color:var(--bone)}
 .pd-v2 .prose-pd p:has(>.mv-v)+p.p-r{margin-top:1.5em}
-.pd-v2 .prose-pd p.p-r+p.p-r{margin-top:14px}
+/* Mi vida — L1: entre las cinco razones, el mismo interlineado que una frase de varias líneas (sin hueco de párrafo), en todos los anchos. */
+.pd-v2 .prose-pd p.p-r+p.p-r{margin-top:0}
 
 /* Mi vida — en ≤1100 px (móvil y tableta, donde imagen y nota ya van apiladas): la nota de portada va encima de la imagen; después la imagen; después «Nacemos…». 40 px entre nota e imagen y entre imagen y el texto. Escritorio ≥1101 no cambia: la nota abajo a la derecha es decisión firme. */
 @media (max-width:1100px){
@@ -1803,7 +1804,8 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 /* Music: aire entre «He tratado temas como…» y las 4 publicaciones. 12 px era demasiado justo. 40 px es el ritmo de bloque de la página (p.pt, foto y prosa). 88 px (imagen→«Análisis», «sensibilidad»→«En directo») es separación de sección y aquí partiría el intro de su lista. */
 .pd-v2.pd-mus .pd-an-r{margin-top:40px}
 
-/* Mi vida — L1, solo escritorio (≥1101): entre las cinco razones, el mismo interlineado que una frase de varias líneas (sin hueco de párrafo). En ≤1100 se mantiene el aire de 14 px: en móvil «Presenciar la dulzura…» ocupa dos líneas y, sin ese hueco, se confundiría con dos razones. */
-@media (min-width:1101px){
-.pd-v2 .prose-pd p.p-r+p.p-r{margin-top:0}
+/* Mi vida — P: en ≥1101 las razones siguen en líneas sueltas a interlineado (C publicado). En ≤1100, el mismo texto corre como un párrafo seguido, sin duplicar. El aire bajo «Cuántas razones para vivir.» se mantiene (1.5em). */
+.pd-v2 .prose-pd p.p-r .p-r-l{display:block}
+@media (max-width:1100px){
+.pd-v2 .prose-pd p.p-r .p-r-l{display:inline}
 }
