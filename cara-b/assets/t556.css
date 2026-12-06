@@ -1,0 +1,27 @@
+
+/* ===== t556 · títulos sin recorte, fichas de proyecto y Journal al cargar, imágenes que fallan ===== */
+/* 1) Títulos: el reveal por líneas (.ln) recortaba el borde superior de las mayúsculas redondas (S, C, O) y la coma, porque el interlineado .86 deja las letras por encima y por debajo de la caja con overflow:hidden. Se amplía la caja recortada (sin mover nada: el margen negativo compensa) y la entrada empieza más abajo para que no asome. */
+.ln{padding-top:.14em;margin-top:-.14em;padding-bottom:.24em;margin-bottom:-.24em}
+@keyframes lnup{from{transform:translateY(140%)}}
+.ln>span{animation-name:lnup}
+/* 2) Fichas de proyecto en ordenador: la ficha entera al cargar. El aire superior y el título se ajustan a la altura de la ventana; con ventana alta no cambia nada. */
+@media (min-width:821px){
+ .pg-proj{--t-f:clamp(64px,12.5vw,220px);--t-l:.86;--t-c:374px}
+ .pg-proj.pd-mus{--t-s:20.5svh;--t-f:min(clamp(64px,12.5vw,220px),calc((100vw - 2*var(--pad))/5.51),max(88px,var(--t-s)));--t-l:1.72}
+ .pg-proj.pd-mus .ph-h{font-size:var(--t-f)}
+ .pg-proj .phead{padding-top:min(clamp(140px,15vw,230px),max(84px,calc(100svh - var(--t-c) - var(--t-l) * var(--t-f))))}
+ .pg-proj .ahead-g{margin-top:min(clamp(40px,5vw,72px),max(24px,6.5svh))}
+}
+/* 3) Journal en ordenador: la primera entrada completa al cargar, repartiendo el aire entre arriba y abajo del título (nunca por debajo de un mínimo). */
+@media (min-width:821px) and (max-height:780px){.pg-proj.pd-mus{--t-s:19svh}}
+@media (min-width:821px) and (max-height:640px){.pg-proj.pd-mus{--t-s:17.5svh}}
+@media (min-width:821px){
+ .pg-jr{--j-f:clamp(64px,12.5vw,220px);--j-room:calc(100svh - 24px - (1.52 * var(--j-f) + 220px))}
+ .pg-jr .phead{--j-pt:min(clamp(140px,15vw,230px),max(96px,calc(var(--j-room) - clamp(56px,7vw,112px))));padding-top:var(--j-pt);padding-bottom:min(clamp(56px,7vw,112px),max(44px,calc(var(--j-room) - var(--j-pt))))}
+}
+/* 4) Resonancia: si al cargar la página tapa texto, se retira hasta que se baja un poco (lo decide site.js, solo en el tope de la página). */
+html.sp-top .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibility:hidden!important;transform:translateY(14px)!important}
+/* 5) Imágenes que fallan: nunca se pinta el texto alternativo en crudo ni el icono roto; el alt sigue en el DOM para lectores de pantalla. */
+img{color:transparent}
+img.img-x{opacity:0}
+.img-xp{background:var(--ink2,#121212)}

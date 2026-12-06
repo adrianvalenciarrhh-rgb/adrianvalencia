@@ -1,0 +1,2 @@
+/* Variante de vista previa (no se publica): en <=820px se oculta la ficha de datos y se conserva el enlace funcional. */
+@media (max-width:820px){.pg-proj .ahead-g .meta{display:none}.pg-proj .ahead-g>div:not(:has(.lk)){display:none}.pg-proj .ahead-g>div .pd-marq{margin-bottom:14px}}
