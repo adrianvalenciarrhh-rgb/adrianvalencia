@@ -1809,3 +1809,39 @@ html.sp-away .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibili
 @media (max-width:1100px){
 .pd-v2 .prose-pd p.p-r .p-r-l{display:inline}
 }
+
+/* Portada de Cara B (escritorio y tableta apaisada): D + estado alineado con la A de ADRIÁN (--ga-l) + Play reel arriba a la izquierda, mismo eje; en móvil, estado bajo el reel (M2); sin triángulo naranja en la portada. Variables --ear-l, --ear-ri, --nm-l, --nm-ri, --ga-ri, --ga-l y --ca-l las calcula aim() en site.js. */
+/* D · Gancho al extremo de la A: la frase abajo, con su borde derecho en la esquina superior derecha de la última A de VALENCIA (--ga-ri); «Play reel» bajo «Cara A →» de la cabecera (--ca-l); el estado, en la línea base a la izquierda, apoyado sobre la A de ADRIÁN y con el mismo cuerpo que la frase, más apagado. Sin punto verde. */
+@media (min-width:821px) and (orientation:landscape),(min-width:1101px){
+.home .hero-ui{grid-template-rows:auto minmax(0,1fr) auto auto}
+.home .hero-ui .h-blk{display:contents}
+.home .hero-ui .h-reel{grid-column:1/-1;grid-row:1;justify-self:start;align-self:start;margin-top:-8px;margin-left:min(var(--ca-l,100%),calc(100% - 11.2rem))}
+.home .hero-ui .h-st{grid-column:1/span 5;grid-row:3;justify-self:start;align-self:end;margin-left:var(--nm-l,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(8rem,calc(var(--ear-l,38vw) - var(--nm-l,0px) - 40px));font:400 clamp(12.5px,1.08vw,15.5px)/1.6 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 22px rgba(0,0,0,.4)}
+.home .hero-ui .h-mbio{grid-column:6/-1;grid-row:3;justify-self:end;align-self:end;margin-right:var(--ga-ri,0px);margin-bottom:clamp(22px,3.4svh,40px);max-width:max(10rem,calc(var(--ear-ri,38vw) - var(--ga-ri,0px) - 36px))}
+.home .hero-ui .h-name{grid-row:4}
+.home .hp-fx{background:linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.16) 16%,transparent 32%),linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.08) 12%,transparent 24%,transparent 60%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.5) 100%),linear-gradient(270deg,rgba(0,0,0,.3) 0,transparent 45%)}
+}
+@media (min-width:821px) and (max-width:1279px) and (orientation:landscape),(min-width:1101px) and (max-width:1279px){
+.home .hero-ui .h-st{font-size:max(14px,1.08vw)}
+}
+@media (min-width:821px) and (orientation:landscape),(min-width:1101px){
+.home .hero-ui .h-st{margin-left:var(--ga-l,var(--nm-l,0px));max-width:max(8rem,calc(var(--ear-l,38vw) - var(--ga-l,var(--nm-l,0px)) - 40px))}
+.home .hero-ui .h-reel{margin-top:0;margin-left:var(--ga-l,var(--nm-l,0px))}
+}
+/* M2 · Estado bajo «Play reel», arriba; la frase queda sola sobre el nombre (a la derecha en tableta, para no chocar con la Á). */
+@media (max-width:600px){
+.home .hero-ui{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+.home .hero-ui .h-reel{grid-column:1/-1;grid-row:1}
+.home .hero-ui .h-st{display:block;grid-column:1/-1;grid-row:2;justify-self:start;align-self:start;margin:8px 0 0;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.5)}
+.home .hero-ui .h-mbio{grid-column:1/-1;grid-row:4}
+.home .hero-ui .h-name{grid-row:5}
+}
+@media (min-width:601px) and (max-width:1100px) and (orientation:portrait){
+.home .hero-ui{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) auto auto;padding-top:80px}
+.home .hero-ui .h-blk{display:contents;margin:0;grid-column:auto;align-self:auto}
+.home .hero-ui .h-reel{grid-column:1/-1;grid-row:1;justify-self:start;align-self:start;margin:8px 0 0}
+.home .hero-ui .h-st{display:block;grid-column:1/-1;grid-row:2;justify-self:start;align-self:start;margin:8px 0 0;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.5)}
+.home .hero-ui .h-mbio{grid-column:1/-1;grid-row:4;justify-self:end;align-self:end;margin:0 var(--ga-ri,var(--nm-ri,0px)) max(16px,.18em + 12px) 0;max-width:min(28em,calc(100% - 8rem));font-size:14px}
+.home .hero-ui .h-name{grid-column:1/-1;grid-row:5}
+}
+.home .hero .h-play{display:none}
