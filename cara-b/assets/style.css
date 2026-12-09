@@ -1872,3 +1872,19 @@ html.sp-top .sp:not(:has(.sp-panel:not([hidden]))){opacity:0!important;visibilit
 img{color:transparent}
 img.img-x{opacity:0}
 .img-xp{background:var(--ink2,#121212)}
+
+/* t557 — móvil (≤820): en las fichas de proyecto se oculta la rejilla de datos (Categoría / Duración / Ubicación…) y se conserva el enlace de acción. t558: en Mi vida, que no tiene enlace, se conserva la etiqueta naranja «MI MANTRA» y solo se oculta la rejilla dl.meta. Desde 821 px la ficha va al lado del texto y no cambia. */
+@media (max-width:820px){
+ .pg-proj .ahead-g .meta{display:none}
+ .pg-proj .e8-ficha .xm{display:none}
+}
+
+/* t557 — «Mi historia»: en móvil (≤820) la primera tarjeta arranca bajo la M del título (scroll-padding-left = margen lateral, que anula el salto del snap al borde). En todas las anchuras, una columna final vacía en la rejilla de la tira deja desplazar la tarjeta 05 hasta la posición de reposo de la 01. Sin cambios de texto ni de aspecto de las tarjetas. */
+@media (max-width:820px){
+ .tw-w{scroll-padding-left:var(--pad)}
+ .tw{width:max-content;--tws:calc(100vw - var(--pad) - min(78vw,340px));grid-template-columns:repeat(5,min(78vw,340px)) var(--tws)!important}
+}
+@media (min-width:821px){
+ .tw-sys .tw-w{container-type:inline-size}
+ .tw-sys .tw{width:max-content;--tws:calc(100cqw - clamp(320px,30vw,470px));grid-template-columns:repeat(5,clamp(320px,30vw,470px)) var(--tws)!important}
+}
