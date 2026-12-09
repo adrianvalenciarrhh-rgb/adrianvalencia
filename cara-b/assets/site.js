@@ -274,3 +274,23 @@ lis.forEach(li=>{const img=li.querySelector('img');if(!img)return;img.addEventLi
 ['touchmove','wheel'].forEach(ev=>u.addEventListener(ev,()=>{want=null},{passive:true}));
 group.addEventListener('keydown',e=>{if(!MQ.matches)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
 MQ.addEventListener('change',mark);mark();})();
+
+/* t556 · imágenes que fallan: un reintento con otra URL y, si sigue fallando, se oculta el icono/alt en crudo (el alt se mantiene para lectores de pantalla). */
+(()=>{const d=document,MAX=2;
+const mark=im=>{im.classList.add('img-x');const p=im.parentElement;if(p)p.classList.add('img-xp')};
+const retry=im=>{const n=+im.dataset.rt||0;if(n>=MAX){mark(im);return}im.dataset.rt=n+1;
+ setTimeout(()=>{const s=(im.getAttribute('src')||'').split('?')[0];if(!s){mark(im);return}im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=s+'?r='+(n+1)},700*(n+1))};
+d.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')retry(t)},true);
+const scan=()=>d.querySelectorAll('img').forEach(im=>{if(im.complete&&im.currentSrc&&im.naturalWidth===0&&!im.classList.contains('img-x'))retry(im)});
+if(d.readyState!=='loading')scan();else d.addEventListener('DOMContentLoaded',scan);addEventListener('load',scan);
+})();
+/* t556 · Resonancia: en el tope de la página se retira solo si tapa texto. */
+(()=>{const h=document.documentElement,d=document,sp=d.querySelector('.sp');if(!sp||d.body.classList.contains('home'))return;
+const b=sp.querySelector('.sp-b');
+const hit=()=>{if(scrollY>24||innerWidth<821)return false;const o=b&&b.getAttribute('aria-expanded')==='true';if(o)return false;
+ const r=b.getBoundingClientRect(),pad=10;
+ return [...d.querySelectorAll('main a,main p,main h1,main h2,main li,main dd,main dt,main blockquote,main figcaption,main .j-t,main .j-ex,main .j-d')].some(e=>{if(e.closest('.sp'))return false;const c=e.getBoundingClientRect();if(!c.width||!c.height||c.bottom<0||c.top>innerHeight)return false;if(e.matches('a,li')&&e.querySelector('p,span,h1,h2'))return false;return !(c.right<r.left-pad||c.left>r.right+pad||c.bottom<r.top-pad||c.top>r.bottom+pad)})};
+const upd=()=>{h.classList.toggle('sp-top',hit())};
+let t;const lazy=()=>{clearTimeout(t);t=setTimeout(upd,60)};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',lazy);addEventListener('load',()=>setTimeout(upd,400));upd();
+})();
