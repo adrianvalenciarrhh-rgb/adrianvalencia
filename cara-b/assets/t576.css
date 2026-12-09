@@ -1,0 +1,30 @@
+/* t576 — vista previa (noindex): selfie nuevo en Mi vida, dos colocaciones. Solo clases nuevas .t576*. Sin recorte: la foto cuadrada (1:1) se muestra entera. */
+
+/* Común: figura en la columna del texto (desde la columna 4 en ≥821), alineada a la izquierda como la foto de niño, la pausa del gimnasio y la tira final. */
+.t576{margin:0;grid-column:4/span 7}
+.t576 img{display:block;width:100%;height:auto}
+@media (max-width:1100px){.t576{grid-column:4/span 9}}
+@media (max-width:820px){.t576{grid-column:1/-1}}
+
+/* Ancho = el de la viñeta de Vagabond en la tira final, en cada rango:
+   ≤820: alto de la viñeta en el carrusel × su proporción 1.018;
+   821–1100: la tira ocupa las columnas 4–12 y se reparte entre gimnasio (0.813) y Vagabond (1.018);
+   ≥1101: igual, con la tira en las columnas 4–10. */
+.t576 img{--t576-w:min(100vw,1680px);--t576-strip:calc((9 * (var(--t576-w) - 2 * var(--pad)) - 3 * var(--gap)) / 12)}
+@media (max-width:820px){
+ .t576 img{width:calc(1.018 * clamp(300px,min(60svh,calc((100vw - 2 * var(--pad)) / 1.018)),560px));max-width:100%}
+}
+@media (min-width:821px){
+ .t576 img{width:min(100%,calc((var(--t576-strip) - var(--gap)) * 1.018 / 1.831))}
+}
+@media (min-width:1101px){
+ .t576 img{--t576-strip:calc((7 * (var(--t576-w) - 2 * var(--pad)) - 5 * var(--gap)) / 12)}
+}
+
+/* V1 — justo antes de «Cuántas razones para vivir.»: el párrafo «Y qué bonita —dueña de mi reino— mi cielo en tierra. Cuántas razones para vivir.» se separa en dos sin tocar el texto; el aire entre «tierra.» y la frase pasa a repartirse alrededor de la foto con el ritmo de las pausas de imagen de la página (40 px). El aire bajo la frase, hasta las razones, no cambia. */
+.prose-pd>.t576{margin-top:40px}
+.prose-pd>p.t576-after{margin-top:40px}
+.prose-pd>p.t576-after>span.mv-v{margin-top:0}
+
+/* V2 — al final, después de la tira (gimnasio + Vagabond) y antes de «Siguiente proyecto»: 88 px de aire, como entre el cierre y la tira. */
+.t576-s3{margin-top:88px}
