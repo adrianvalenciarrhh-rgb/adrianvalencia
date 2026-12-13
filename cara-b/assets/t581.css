@@ -1,0 +1,130 @@
+/* t581 — vista previa (noindex) de «Marca, personal»: texto depurado + dos direcciones (A · Monografía, B · Secuencia). Solo clases .t581*; style.css no se toca. */
+
+/* Barra de vista previa */
+.t581-bar{position:fixed;left:0;bottom:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 22px;padding:8px 16px;font:400 11px/1.4 var(--mono),monospace;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,10,10,.92);border-top:1px solid rgba(239,233,223,.14)}
+.t581-bar a{color:rgba(255,255,255,.62)}
+.t581-bar a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
+
+/* Común */
+.t581>*{min-width:0}
+.t581 figure{margin:0}
+.t581 img,.t581-op img{display:block;height:auto}
+.t581-x [data-z] img{cursor:zoom-in}
+.t581-x [data-z] img:focus-visible{outline:1px solid var(--bone);outline-offset:4px}
+.t581 .tx{grid-column:4/span 7}
+.pd-v2 .t581 .prose-pd p.mv-v{margin-top:48px}
+.pd-v2 .t581 .prose-pd p.mv-v:first-child{margin-top:0}
+.pd-v2 .t581 .prose-pd p.mv-v+p{margin-top:32px}
+.pd-v2 .t581 .prose-pd p.t581-k1{margin-top:44px}
+/* Pregunta de cierre: «Visible» (t525 V1): grande, Archivo 300, casi del color del fondo; hay que mirar para leerla. Un punto más clara que #5e5953 para no caer por debajo de 3:1. */
+.t581-ask{margin:0;font:300 clamp(38px,4.6vw,72px)/1.04 var(--sans);letter-spacing:-.028em;color:#6c675f;text-wrap:balance;max-width:14em}
+.t581-end>p:first-child{color:var(--mute)}
+.pd-v2 .t581-end p.p-cl{margin-top:32px}
+
+/* ===== A · Monografía ===== */
+.t581-a .t581-dip{grid-column:1/span 8;display:flex;gap:var(--gap);margin-top:clamp(88px,9vw,144px);max-width:calc(2 * .5625 * min(84svh,900px) + var(--gap))}
+.t581-a .t581-dip>figure{flex:var(--ar) 1 0}
+.t581-a .t581-dip img{width:100%}
+.t581-a .t581-m2{margin-top:clamp(88px,9vw,144px)}
+.t581-a .t581-sp{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-top:clamp(72px,8vw,120px)}
+.t581-a .t581-sp .t581-k{grid-column:4/span 4;margin:0;font:300 clamp(24px,2.2vw,34px)/1.28 var(--sans);letter-spacing:-.014em;color:var(--bone);text-wrap:pretty}
+.t581-a .t581-sp figure{grid-column:8/span 5}
+.t581-a .t581-sp img{width:min(100%,calc(min(84svh,780px) * var(--ar)))}
+.t581-a .t581-pz{grid-column:4/span 7;margin-top:clamp(88px,9vw,144px)}
+.t581-a .t581-pz img{width:min(100%,calc(min(72svh,680px) * var(--ar)))}
+.t581-a .t581-m3{margin-top:56px}
+.t581-a .t581-band{grid-column:1/-1;margin-top:clamp(104px,11vw,176px)}
+.t581-a .t581-band img{width:100%}
+.t581-a .t581-ask{grid-column:4/-1;margin-top:clamp(56px,6vw,96px)}
+.t581-a .t581-end{grid-column:4/span 7;margin-top:clamp(32px,3vw,48px)}
+.t581-a .pd-s2{margin-top:clamp(88px,9vw,128px)}
+
+/* ===== B · Secuencia ===== */
+.t581-op{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-top:88px}
+.t581-op figure{grid-column:1/span 4;margin:0}
+.t581-op img{width:min(100%,calc(min(86svh,880px) * var(--ar)))}
+.t581-op .t581-note{grid-column:6/span 6}
+.t581-lead{margin:0;font:300 clamp(24px,2.3vw,36px)/1.26 var(--sans);letter-spacing:-.016em;color:var(--bone);text-wrap:pretty;max-width:19em}
+.t581-lead em{font:inherit;display:block;margin-top:.7em}
+.t581-b .t581-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(104px,11vw,176px)}
+.t581-b .pd-g>.t581-row:first-child{margin-top:0}
+.t581-b .t581-row img{width:min(100%,calc(min(80svh,760px) * var(--ar)))}
+.t581-b .r1{align-items:end}
+/* La imagen cambia de lado en cada tramo: portada a la izquierda, tramo 1 a la derecha, tramo 2 a la izquierda */
+.t581-b .r1 figure{grid-column:9/span 4;grid-row:1}
+.t581-b .r1 .tx{grid-column:3/span 6;grid-row:1}
+.t581-b .r2{align-items:start}
+.t581-b .r2 .tx{grid-column:6/span 6;grid-row:1;padding-top:clamp(24px,4vw,64px)}
+.t581-b .r2 figure{grid-column:1/span 4;grid-row:1;position:sticky;top:96px}
+.t581-b .t581-dip{grid-column:4/-1;display:flex;gap:var(--gap);margin-top:clamp(104px,11vw,176px)}
+.t581-b .t581-dip>figure{flex:0 0 auto}
+.t581-b .t581-dip img{height:min(80svh,760px);width:auto}
+.t581-b .t581-m3{margin-top:56px}
+.t581-b .t581-band{grid-column:1/-1;position:relative;margin:clamp(120px,12vw,200px) calc(50% - 50vw) 0}
+.t581-b .t581-band img{width:100%;max-height:100svh;object-fit:cover;object-position:25% 70%}
+.t581-b .t581-ov{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:clamp(48px,7vw,120px);pointer-events:none}
+.t581-b .t581-ov .t581-ask{grid-column:4/-1}
+.t581-b .t581-fin{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-top:clamp(88px,9vw,144px)}
+.t581-b .t581-fin figure{grid-column:4/span 4}
+.t581-b .t581-fin img{width:100%}
+.t581-b .t581-fin .t581-end{grid-column:9/span 4}
+
+/* Tableta (821–1100) */
+@media (max-width:1100px){
+ .t581 .tx,.t581-a .t581-pz,.t581-a .t581-end{grid-column:3/span 9}
+ .t581-a .t581-ask{grid-column:3/-1}
+ .t581-a .t581-sp .t581-k{grid-column:2/span 5}
+ .t581-a .t581-sp figure{grid-column:8/span 5}
+ .t581-op figure{grid-column:1/span 5}
+ .t581-op .t581-note{grid-column:7/span 6}
+ .t581-b .r1 figure{grid-column:8/span 5}.t581-b .r1 .tx{grid-column:1/span 6}
+ .t581-b .r2 .tx{grid-column:6/span 7}.t581-b .r2 figure{grid-column:1/span 5}
+ .t581-b .t581-dip{grid-column:3/-1}
+ .t581-b .t581-fin figure{grid-column:2/span 5}.t581-b .t581-fin .t581-end{grid-column:8/span 5}
+ .t581-b .t581-ov .t581-ask{grid-column:2/-1}
+}
+/* Móvil y tableta vertical (≤820) */
+@media (max-width:820px){
+ .t581 .tx,.t581-a .t581-pz,.t581-a .t581-end,.t581-a .t581-ask,.t581-a .t581-band,.t581-a .t581-dip,.t581-b .t581-dip{grid-column:1/-1}
+ .t581-dip{max-width:none!important;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px!important;margin-right:calc(-1 * var(--pad));padding-right:var(--pad)}
+ .t581-dip::-webkit-scrollbar{display:none}
+ .t581-dip>figure{flex:0 0 auto!important;scroll-snap-align:start}
+ .t581 .t581-dip img{height:clamp(320px,64svh,560px);width:auto}
+ .t581-a .t581-sp{display:block}
+ .t581-a .t581-sp figure{margin-top:40px}
+ .t581-a .t581-sp img,.t581-b .t581-row img{width:min(100%,calc(min(68svh,600px) * var(--ar)))}
+ .t581-a .t581-pz img{width:min(100%,calc(min(66svh,580px) * var(--ar)))}
+ .t581-a .t581-band{margin-inline:calc(-1 * var(--pad))}
+ .t581-a .t581-band img{aspect-ratio:4/5;object-fit:cover;object-position:20% 50%}
+ .t581-ask{font-size:clamp(36px,10.4vw,56px)}
+ .t581-op{display:block;margin-top:40px}
+ .t581-op img{width:min(100%,calc(min(70svh,620px) * var(--ar)))}
+ .t581-op .t581-note{margin-top:28px}
+ .t581-b .t581-row{display:block}
+ .t581-b .t581-row figure{position:static}
+ .t581-b .r1 .tx{margin-top:40px}
+ .t581-b .r2 .tx{padding-top:0}
+ .t581-b .r2 figure{margin-top:48px}
+ .t581-b .t581-band{margin-inline:calc(-1 * var(--pad))}
+ .t581-b .t581-band img{aspect-ratio:4/5;object-fit:cover;object-position:20% 50%;max-height:none}
+ .t581-b .t581-ov{display:block;padding:40px var(--pad) 0}
+ .t581-b .t581-fin{display:flex;flex-direction:column-reverse;align-items:stretch;gap:48px}
+ .t581-b .t581-fin img{width:min(100%,calc(min(56svh,480px) * var(--ar)))}
+}
+
+/* Visor de fotos (dialog nativo) */
+.t581-lb{border:0;padding:0;margin:0;width:100vw;height:100svh;max-width:none;max-height:none;background:rgba(10,10,10,.97);color:var(--bone);overflow:hidden}
+.t581-lb[open]{display:grid;place-items:center;animation:t581f .35s var(--ease)}
+.t581-lb::backdrop{background:rgba(10,10,10,.9)}
+.t581-lb img{display:block;max-width:min(92vw,1600px);max-height:84svh;width:auto;height:auto;cursor:zoom-out}
+.t581-lb button{position:fixed;font:400 11px/1 var(--mono),monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:14px 6px;background:none;border:0;cursor:pointer;transition:color .2s}
+.t581-lb button:hover,.t581-lb button:focus-visible{color:var(--bone)}
+.t581-lb .t581-lb-x{top:14px;right:var(--pad)}
+.t581-lb .t581-lb-p{bottom:14px;left:var(--pad)}
+.t581-lb .t581-lb-n{bottom:14px;right:var(--pad)}
+@keyframes t581f{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.t581-lb[open]{animation:none}}
+
+/* A — cierre: tatuaje + foto movida, a la medida de la columna de lectura (como la tira de Mi vida), no a todo el ancho */
+@media (min-width:821px){.t581-a .pd-s2 .fx-va{grid-column:4/span 7}}
+@media (min-width:821px) and (max-width:1100px){.t581-a .pd-s2 .fx-va{grid-column:3/span 9}}
