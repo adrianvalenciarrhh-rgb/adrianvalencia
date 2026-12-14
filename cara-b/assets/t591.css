@@ -1,0 +1,23 @@
+/* t591 — vista previa (noindex) de «Marca, personal»: tres opciones para la playa en tableta y ordenador (>=821). Solo clases .t591*; t581.css, t582.css y style.css no se tocan. En movil (<=820) la playa queda exactamente como en t588. */
+
+/* ===== A y C · Mas pequena: banda 16:10 (mismo recorte que t588) de 8 columnas, desde la columna 4 (ordenador) o 3 (tableta), alineada con la columna de lectura ===== */
+@media (min-width:821px){
+ .t591-a .t582-band,.t591-c .t582-band{grid-column:3/span 8}
+}
+@media (min-width:1101px){
+ .t591-a .t582-band,.t591-c .t582-band{grid-column:4/span 8}
+}
+
+/* ===== B · Entera en vertical: original 3:4 sin recorte, 5 columnas desde la columna 4; la pregunta y el cierre, agrupados en .t591-side, a su derecha y centrados en altura ===== */
+.t591-side{display:contents}
+@media (min-width:821px){
+ .t591-b .t582-band{grid-column:3/span 5}
+ .t591-b .t582-band img{aspect-ratio:auto;object-fit:fill}
+ .t591-b .t591-side{display:block;grid-column:8/-1;align-self:center;margin-top:clamp(104px,11vw,176px)}
+ .t591-b .t591-side .t581-ask{margin-top:0}
+ .t591-b .t591-side .t581-end{margin-top:clamp(28px,2.6vw,40px)}
+}
+@media (min-width:1101px){
+ .t591-b .t582-band{grid-column:4/span 5}
+ .t591-b .t591-side{grid-column:9/-1}
+}
