@@ -114,3 +114,16 @@
 }
 /* t604 · «El experto humano:» en redonda; solo «soy yo.» en cursiva (mismo tamaño y familia que B). Solo móvil */
 @media (max-width:820px){ .t594-sp .t604-sy{font-style:italic} }
+
+/* t607 · 1 — Cierre en móvil: menos vacío alrededor de «Un gabinete que piensa conmigo, no por mí.» y antes de la silueta */
+@media (max-width:820px){
+ .t594-end{min-height:0;padding-block:0 clamp(64px,20vw,96px)}
+}
+@media (max-width:820px) and (orientation:landscape){
+ .t594-end{padding-block:0 48px}
+}
+/* t607 · 2 — Portada: la frase en redonda; «quien ya era.» sigue igual */
+@media (max-width:820px){
+ .pd-v2 .t594 .t594-dek.t607-r{font-family:var(--sans);font-style:normal;font-weight:400}
+ .pd-v2 .t594 .t594-dek em{font-family:"Archivo It",var(--sans);font-style:italic}
+}
