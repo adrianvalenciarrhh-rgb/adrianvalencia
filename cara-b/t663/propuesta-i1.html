@@ -1,0 +1,520 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi vida — Adrián Valencia</title><meta name="description" content="La vida. Nuestro proyecto único. ¿Es esta una buena vida? Y qué importa. ¿Cómo eliges vivirla?"><meta name="author" content="Adrián Valencia Ríos"><meta name="theme-color" content="#0a0a0a"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://adrianvalencia.es/cara-b/work/mi-vida/"><meta property="og:site_name" content="Adrián Valencia Ríos"><meta property="og:locale" content="es_ES"><meta property="og:type" content="article"><meta property="og:url" content="https://adrianvalencia.es/cara-b/work/mi-vida/"><meta property="og:title" content="Mi vida — Adrián Valencia"><meta property="og:description" content="La vida. Nuestro proyecto único. ¿Es esta una buena vida? Y qué importa. ¿Cómo eliges vivirla?"><meta property="og:image" content="https://adrianvalencia.es/cara-b/assets/img/og/mi-vida.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="1223"><meta property="og:image:alt" content="Atardecer entre árboles con una foto de Adrián de niño superpuesta">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mi vida — Adrián Valencia"><meta name="twitter:description" content="La vida. Nuestro proyecto único. ¿Es esta una buena vida? Y qué importa. ¿Cómo eliges vivirla?"><meta name="twitter:image" content="https://adrianvalencia.es/cara-b/assets/img/og/mi-vida.jpg">
+<link rel="icon" href="../favicon/favicon.ico?v=18321a51" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32.png?v=18321a51"><link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16.png?v=18321a51"><link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png?v=18321a51">
+<link rel="preload" href="../assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=a0a410de08"><script>document.documentElement.classList.add('js')</script>
+<style>
+/* === Mi vida — Propuesta I1 (Editorial galería · Archivo) === */
+.mv-i{
+  --i-hi:#f6f2ea;
+  --i-body:#ded9cf;
+  --i-mid:#cbc4b8;
+  --i-soft:#b7b0a5;
+  --i-kicker:rgba(239,233,223,.52);
+  --i-raz:#e7e1d6;
+}
+
+/* Cabecera y ficha: calma y respiración */
+.mv-i .pd-ah{margin-bottom:clamp(22px,2.6vw,38px)}
+
+/* Portada: antetítulo */
+.mv-i .pd-side .ak{
+  margin:0 0 18px;
+  font:400 10.5px/1.4 var(--mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--i-kicker);
+}
+.mv-i .pd-side .prose{max-width:none}
+.mv-i .pd-side .prose p.mvq{
+  margin:0;
+  font-family:var(--sans);
+  text-wrap:balance;
+}
+.mv-i .pd-side .prose p.mvq span{display:block}
+.mv-i .pd-side .prose p.mvq{
+  font-weight:300;
+  font-size:clamp(26px,2.35vw,35px);
+  line-height:1.22;
+  letter-spacing:-.026em;
+  color:var(--i-hi);
+}
+.mv-i .pd-side .prose p.mvq .mvq-q{color:var(--bone)}
+.mv-i .pd-side .prose p.mvq .mvq-l2{margin-top:.16em}
+.mv-i .pd-side .prose p.mvq .mvq-a{display:inline;color:var(--mute);font-weight:300}
+.mv-i .pd-side .prose p.mvq .mvq-e{display:inline;color:#f7f3eb;font-weight:500}
+
+/* Recorte suave inferior en portada manteniendo suelo bajo el niño */
+.mv-i .pd-hero-v{
+  width:100%;
+  margin:0;
+  box-shadow:0 28px 72px rgba(0,0,0,.44);
+}
+.mv-i .pd-hero-v img{display:block;width:100%;height:auto}
+
+/* Cuerpo editorial */
+.mv-i .mvh-body{margin-top:clamp(76px,8.5vw,122px)}
+
+/* Prosa principal en Archivo 400 cálido y legible */
+.mv-i .mvh-p{
+  margin:0;
+  font:400 17px/1.76 var(--sans);
+  letter-spacing:-.003em;
+  color:var(--i-body);
+  text-wrap:pretty;
+}
+.mv-i .mvh-p + .mvh-p{margin-top:24px}
+.mv-i .mv-cita{color:var(--i-hi);font-weight:500}
+
+/* «Qué menos que tener una buena relación con uno mismo.»
+   Inspirada literalmente en «Escucha, vive, siente.» (.pd-live-end + .prose em) de Music */
+.mv-i .mvh-remate{
+  margin:28px 0 0;
+  color:var(--mute);
+  text-align:left;
+  max-width:38ch;
+  text-wrap:balance;
+}
+.mv-i .mvh-remate em{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(20px,1.48vw,22.5px);
+  line-height:1.3;
+  letter-spacing:0;
+  color:var(--mute);
+}
+
+/* Encuadre editorial de la segunda foto de pequeño (5:6, limpia marcos oscuros laterales) */
+.mv-i .mvh-nino{
+  aspect-ratio:11/12;
+  overflow:hidden;
+  background:var(--ink2);
+  box-shadow:0 24px 64px rgba(0,0,0,.42);
+}
+.mv-i .mvh-nino img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:48% 36%;
+}
+
+/* Mirada solo ojos (nativo 600x192; siempre mostrada <=430px para supersampling >=1.39x) */
+.mv-i .h1-act2-mirada{
+  box-shadow:0 22px 60px rgba(0,0,0,.48);
+}
+
+/* Cuántas razones para vivir */
+.mv-i .mvh-raz-h{
+  margin:0 0 26px;
+  font:400 26px/1.18 var(--serif);
+  letter-spacing:-.012em;
+  color:var(--i-hi);
+}
+.mv-i .mvh-raz{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.mv-i .mvh-raz li{
+  font:400 19px/1.50 var(--serif);
+  letter-spacing:-.006em;
+  color:var(--i-raz);
+  cursor:pointer;
+  transition:opacity .35s ease,color .35s ease;
+}
+.mv-i .mvh-raz li + li{margin-top:15px}
+@media (hover:hover){
+  .mv-i .mvh-raz:hover li{opacity:.38}
+  .mv-i .mvh-raz li:hover{opacity:1;color:#f8f4ec}
+}
+.mv-i .mvh-raz.has-active li{opacity:.36}
+.mv-i .mvh-raz.has-active li.is-active{opacity:1;color:#f8f4ec}
+
+/* Cierre final en cursiva (composición elevada sobre F1: Vagabond izq, cita der en dsk/tab) */
+.mv-i .mvh-cl{
+  margin:0;
+  font:italic 400 26px/1.34 var(--serif);
+  letter-spacing:-.012em;
+  color:var(--i-hi);
+  text-wrap:balance;
+}
+
+/* Láminas fotográficas */
+.mv-i figure{margin:0}
+.mv-i figure img{display:block;width:100%;height:auto}
+.mv-i .mv-fig[data-lb]{cursor:zoom-in}
+.mv-i .mv-fig[data-lb] img{transition:opacity .35s ease}
+.mv-i .mv-fig[data-lb]:hover img{opacity:.94}
+.mv-i .mvh-vagab img{
+  filter:brightness(.85) contrast(1.05) sepia(.12);
+  box-shadow:0 28px 72px rgba(0,0,0,.56);
+}
+.mv-i .h1-act3-img{
+  box-shadow:0 24px 64px rgba(0,0,0,.44);
+}
+
+/* ===== ESCRITORIO (>=1101px) ===== */
+@media (min-width:1101px){
+  /* Portada */
+  .mv-i .pd-cov{
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:28px;
+    align-items:end;
+    margin-top:clamp(22px,2.4vw,34px);
+  }
+  .mv-i .pd-cov > .pd-hero-v{grid-column:1/span 5;max-width:456px;width:100%}
+  .mv-i .pd-cov > .pd-hero-v + .pd-side{grid-column:7/span 6;padding:0 0 clamp(28px,3.2vw,48px) 0}
+  .mv-i .pd-side .prose p.mvq{max-width:22ch}
+
+  /* Acto 1: retrato niño B/N a la IZQUIERDA (su mirada dirige hacia la prosa) | fragmento a la DERECHA */
+  .mv-i .h1-act1{
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:40px;
+    align-items:center;
+  }
+  .mv-i .h1-act1-img{grid-column:2/span 4;max-width:330px;width:100%;order:-1}
+  .mv-i .h1-act1-txt{grid-column:7/span 5;max-width:48ch}
+
+  /* Acto 2: estoicos + mirada solo ojos (<=430px -> 1.395x) + búsqueda */
+  .mv-i .h1-act2{
+    margin-top:112px;
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:28px;
+  }
+  .mv-i .h1-act2-stoic{grid-column:4/span 6;max-width:52ch}
+  .mv-i .h1-act2-mirada{
+    grid-column:4/span 6;
+    width:min(100%,430px);
+    margin:64px 0;
+  }
+  .mv-i .h1-act2-search{grid-column:4/span 6;max-width:52ch}
+
+  /* Acto 3: ramo de flores | Cuántas razones para vivir */
+  .mv-i .h1-act3{
+    margin-top:112px;
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:44px;
+    align-items:center;
+  }
+  .mv-i .h1-act3-img{grid-column:2/span 5;max-width:396px;width:100%}
+  .mv-i .h1-act3-txt{grid-column:8/span 5;max-width:44ch}
+
+  /* Acto 4: cierre elevado sobre F1 — Vagabond izquierda | cita cursiva derecha */
+  .mv-i .h1-act4{
+    margin:112px 0 96px;
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:48px;
+    align-items:center;
+  }
+  .mv-i .h1-act4-img{grid-column:3/span 4;max-width:320px;width:100%;justify-self:end;order:-1}
+  .mv-i .h1-act4-txt{grid-column:7/span 5;max-width:28ch}
+}
+
+/* ===== TABLETA (821px–1100px): libro abierto equilibrado ===== */
+@media (min-width:821px) and (max-width:1100px){
+  .mv-i .mvh-body{margin-top:88px}
+  .mv-i .mvh-p{font-size:16px;line-height:1.76}
+  .mv-i .mvh-p + .mvh-p{margin-top:22px}
+  .mv-i .mvh-remate{margin-top:26px}
+  .mv-i .mvh-remate em{font-size:20.5px;line-height:1.3}
+  .mv-i .mvh-raz-h{font-size:24px;margin-bottom:22px}
+  .mv-i .mvh-raz li{font-size:18px;line-height:1.50}
+  .mv-i .mvh-raz li + li{margin-top:14px}
+  .mv-i .mvh-cl{font-size:23px;line-height:1.36}
+
+  /* Portada: texto arriba, foto abajo */
+  .mv-i .pd-cov{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:32px;
+    margin-top:20px;
+  }
+  .mv-i .pd-cov > .pd-side{order:-1;padding:0}
+  .mv-i .pd-cov > .pd-side{width:min(100%,456px);text-align:left}
+  .mv-i .pd-side .prose p.mvq{font-size:28px;line-height:1.22}
+  .mv-i .pd-cov > .pd-hero-v{width:min(100%,456px)}
+
+  /* Acto 1: spread 2 columnas — niño a la IZQUIERDA mirando hacia la prosa */
+  .mv-i .h1-act1{
+    display:grid;
+    grid-template-columns:.78fr 1.22fr;
+    gap:40px;
+    align-items:center;
+  }
+  .mv-i .h1-act1-img{max-width:286px;width:100%;order:-1}
+  .mv-i .h1-act1-txt{max-width:48ch}
+
+  /* Acto 2: columna serena centrada + mirada <=390px (1.538x) */
+  .mv-i .h1-act2{margin-top:92px}
+  .mv-i .h1-act2-stoic,
+  .mv-i .h1-act2-search{max-width:52ch;margin-inline:auto}
+  .mv-i .h1-act2-mirada{width:min(100%,390px);margin:58px auto}
+
+  /* Acto 3: spread flores + razones */
+  .mv-i .h1-act3{
+    margin-top:94px;
+    display:grid;
+    grid-template-columns:.92fr 1.08fr;
+    gap:42px;
+    align-items:center;
+  }
+  .mv-i .h1-act3-img{max-width:340px;width:100%}
+
+  /* Acto 4: cierre F1 mejorado — Vagabond izquierda | cita derecha */
+  .mv-i .h1-act4{
+    margin:94px 0 82px;
+    display:grid;
+    grid-template-columns:minmax(0,264px) minmax(0,30ch);
+    gap:44px;
+    justify-content:center;
+    align-items:center;
+  }
+  .mv-i .h1-act4-img{width:100%;order:-1}
+}
+
+/* ===== MÓVIL (<=820px): ritmo de lectura limpio y fluido ===== */
+@media (max-width:820px){
+  .mv-i .pd-ah{margin-bottom:24px}
+  .mv-i .mvh-body{margin-top:64px}
+  .mv-i .mvh-p{font-size:16px;line-height:1.76}
+  .mv-i .mvh-p + .mvh-p{margin-top:20px}
+  .mv-i .mvh-remate{margin-top:24px}
+  .mv-i .mvh-remate em{font-size:20px;line-height:1.32}
+  .mv-i .mvh-raz-h{font-size:23px;margin-bottom:20px}
+  .mv-i .mvh-raz li{font-size:17.5px;line-height:1.54}
+  .mv-i .mvh-raz li + li{margin-top:14px}
+  .mv-i .mvh-cl{font-size:21.5px;line-height:1.38}
+
+  /* Portada móvil: texto arriba, foto abajo */
+  .mv-i .pd-cov{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:26px;
+    margin-top:16px;
+  }
+  .mv-i .pd-cov > .pd-side{order:-1;width:100%;padding:0}
+  .mv-i .pd-side .ak{margin-bottom:14px}
+  .mv-i .pd-cov > .pd-side{text-align:left;max-width:342px}
+  .mv-i .pd-side .prose p.mvq{font-size:23.5px;line-height:1.24;letter-spacing:-.024em}
+  .mv-i .pd-cov > .pd-hero-v{width:88%;max-width:332px}
+
+  /* Acto 1: texto primero (alterna con foto de portada), retrato niño debajo */
+  .mv-i .h1-act1{display:flex;flex-direction:column;gap:36px}
+  .mv-i .h1-act1-img{width:78%;max-width:292px;margin-inline:auto}
+
+  /* Acto 2: mirada solo ojos <=336px (1.786x) */
+  .mv-i .h1-act2{margin-top:64px}
+  .mv-i .h1-act2-mirada{width:min(100%,336px);margin:46px auto}
+
+  /* Acto 3 */
+  .mv-i .h1-act3{margin-top:68px;display:flex;flex-direction:column;gap:38px}
+  .mv-i .h1-act3-img{width:84%;max-width:308px;margin-inline:auto}
+
+  /* Acto 4: cierre F1 mejorado — cita centrada arriba, Vagabond debajo */
+  .mv-i .h1-act4{margin:70px 0 60px;display:flex;flex-direction:column;align-items:center;gap:34px}
+  .mv-i .h1-act4-txt{text-align:center;max-width:28ch}
+  .mv-i .h1-act4-img{width:74%;max-width:260px;margin-inline:auto}
+}
+
+/* Ajuste limpio antes de Siguiente proyecto */
+.pd-v2 .next{padding-top:clamp(56px,7vw,88px)}
+
+/* === Lightbox invisible (solo aparece al pulsar una fotografía) === */
+.mv-lb{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(20px,4vw,48px);
+  background:rgba(8,8,8,.94);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  opacity:0;
+  transition:opacity .28s ease;
+  cursor:zoom-out;
+}
+.mv-lb[hidden]{display:none}
+.mv-lb.is-open{opacity:1}
+.mv-lb img{
+  max-width:min(92vw,1120px);
+  max-height:86vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  box-shadow:0 28px 90px rgba(0,0,0,.72);
+  cursor:default;
+}
+.mv-lb-x{
+  position:fixed;
+  top:clamp(16px,2.4vw,28px);
+  right:clamp(16px,2.4vw,28px);
+  width:40px;
+  height:40px;
+  border:0;
+  background:transparent;
+  color:rgba(244,240,232,.72);
+  font:300 28px/1 var(--sans);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:color .25s ease;
+}
+.mv-lb-x:hover{color:#f4f0e8}
+</style>
+</head><body class="pg-proj pd-v2" id="top"><a class="skip" href="#main">Saltar al contenido</a>
+<header class="hd"><div class="hd-in wrap">
+<a class="brand" href="../" aria-label="Adrián Valencia Ríos — inicio"><svg class="smile" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5"/><path d="M11.2 12.6v2.2M20.8 12.6v2.2"/><path d="M10.2 19.2c1.4 2.4 3.4 3.6 5.8 3.6s4.4-1.2 5.8-3.6"/></svg><span class="brand-t">Adrián Valencia Ríos</span></a>
+<nav class="nav" aria-label="Principal"><ul><li><a href="../"><span class="rl" data-t="Inicio"><span>Inicio</span></span></a></li><li><a href="../work/" aria-current="page"><span class="rl" data-t="Proyectos"><span>Proyectos</span></span></a></li><li><a href="../gallery/"><span class="rl" data-t="Publicaciones"><span>Publicaciones</span></span></a></li><li><a href="../article/"><span class="rl" data-t="Journal"><span>Journal</span></span></a></li><li><a href="../contact/"><span class="rl" data-t="Contacto"><span>Contacto</span></span></a></li></ul></nav>
+<p class="hd-meta"><a class="hd-a" href="https://adrianvalencia.es/" aria-label="Cara A: web profesional">Cara A <span aria-hidden="true">→</span></a><span>Sevilla</span> <time class="clock" aria-label="Hora en Sevilla">--:--</time></p>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="vh">Abrir menú</span><i></i><i></i><i></i></button></div></header>
+<div class="menu" id="menu" hidden><nav aria-label="Menú móvil"><ol><li><a href="../"><small>01</small>Inicio</a></li><li><a href="../work/" aria-current="page"><small>02</small>Proyectos</a></li><li><a href="../gallery/"><small>03</small>Publicaciones</a></li><li><a href="../article/"><small>04</small>Journal</a></li><li><a href="../contact/"><small>05</small>Contacto</a></li><li class="mA"><a href="/" aria-label="Cara A: web profesional, adrianvalencia.es"><small>A</small>Cara A<em>adrianvalencia.es</em></a></li></ol></nav>
+<div class="menu-f"><a href="mailto:adrianvalencia.rrhh@gmail.com">adrianvalencia.rrhh@gmail.com</a><div><a href="https://www.instagram.com/adrivarix" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/adrianvalenciarios" target="_blank" rel="noopener">LinkedIn</a><a href="https://open.spotify.com/playlist/6QJf0xYg1cFt41ECWoVEH4" target="_blank" rel="noopener">Spotify</a></div></div></div>
+<main id="main">
+<section class="phead wrap"><p class="eyebrow ld"><a href="../work/">Proyectos</a> / 03 — FILOSOFÍA</p><h1 class="ph-h" style="--w:2.07"><span class="ln"><span>Mi vida</span></span></h1></section>
+<section class="wrap pd mv-i">
+<div class="ahead-g pd-ah" data-r><p class="dek">La vida. Nuestro proyecto único.</p><div><p class="pd-marq">MI MANTRA</p><dl class="meta"><div><dt>Categoría</dt><dd>FILOSOFÍA</dd></div><div><dt>Cliente</dt><dd>yo.</dd></div><div><dt>Duración</dt><dd>’til infinity.</dd></div><div><dt>Ubicación</dt><dd>mi mundo.</dd></div></dl></div></div>
+<div class="pd-s pd-cov">
+  <figure class="mv-fig pd-hero pd-hero-s pd-hero-v pd-hero-crop" data-r data-lb style="--ar:0.7357"><img src="../assets/img/l/JCHJjIOxZ1.webp" srcset="../assets/img/m/JCHJjIOxZ1.webp 760w, ../assets/img/l/JCHJjIOxZ1.webp 1080w" sizes="(max-width:820px) 92vw, 456px" width="1080" height="1468" alt="Atardecer entre árboles con una foto de Adrián de niño superpuesta" fetchpriority="high" decoding="async"></figure>
+  <div class="pd-side" data-r>
+    <p class="ak">Notas sobre una búsqueda</p>
+    <div class="prose prose-pd">
+      <p class="mvq"><span class="mvq-q">¿Es esta una buena vida?</span><span class="mvq-l2"><span class="mvq-a">Y qué importa.</span> <span class="mvq-e">¿Cómo eliges vivirla?</span></span></p>
+    </div>
+  </div>
+</div>
+<article class="mvh-body" aria-label="Ensayo Mi vida">
+  <div class="h1-act1">
+    <div class="h1-act1-txt" data-r>
+      <p class="mvh-p">Eres la persona que siempre ha estado contigo, y siempre lo hará. Desde que nacemos, con falta de consciencia —⁠hasta que morimos, aunque la mente no se mantenga cuerda.</p>
+      <p class="mvh-p">La vida es un privilegio que siempre está ahí, pero debemos aprovechar. Somos dueños de nuestra propia vida —⁠hay personas que ganan el privilegio de acompañarnos en ella, y nosotros el honor de que lo hagan⁠—, pero sigue siendo nuestra.</p>
+      <p class="mvh-remate"><em>Qué menos que tener una buena relación con uno mismo.</em></p>
+    </div>
+    <figure class="mv-fig h1-act1-img mvh-nino" data-r data-lb><img src="../assets/img/m/caDWBBvGrC.webp" width="714" height="710" alt="Adrián de niño, en blanco y negro" loading="lazy" decoding="async" srcset="../assets/img/r/caDWBBvGrC-400.webp 400w, ../assets/img/m/caDWBBvGrC.webp 714w" sizes="(max-width:820px) 78vw, (max-width:1100px) 286px, 330px"></figure>
+  </div>
+  <div class="h1-act2">
+    <div class="h1-act2-stoic" data-r>
+      <p class="mvh-p">Los estoicos definían la felicidad como virtud —⁠y cuánta verdad que con virtud todo es más sencillo⁠—. <span class="mv-cita">«Toma las riendas de lo controlable, acepta lo incontrolable»</span>. Cuánta fortaleza implica.</p>
+      <p class="mvh-p">Felicidad, tesoro entre tesoros. En mi opinión, estado semipermanente —⁠virtuoso⁠— ataraxia —⁠<span class="mv-cita">«imperturbabilidad mental»</span>. Y cuánta paz puede uno disfrutar siendo consciente de su propia persona. Cuán genuinos podríamos ser y actuar.</p>
+    </div>
+    <figure class="mv-fig h1-act2-mirada" data-r data-lb><img src="img/mv-mirada.webp" width="600" height="192" alt="Retrato de la mirada de Adrián en blanco y negro" loading="lazy" decoding="async"></figure>
+    <div class="h1-act2-search" data-r>
+      <p class="mvh-p">A lo largo de mi vida, es algo que he podido anhelar, que decidí buscar. Un fin para muchos, un proceso para mí. Un día, a raíz de una excusa —⁠y benditas las excusas: pequeñas chispas que pueden encender la llama del cambio⁠— decidí conocerme, lanzarme a mis inseguridades, y entre luchas, lograr aceptarme hasta respetarme, seguir mejorando, hasta el punto de merecer el privilegio de quererme.</p>
+    </div>
+  </div>
+  <div class="h1-act3">
+    <figure class="mv-fig h1-act3-img" data-r data-lb><img src="img/mv-flores.webp" width="1079" height="1364" alt="Ramo de flores en el césped bajo luz de tarde, fotografía analógica" loading="lazy" decoding="async"></figure>
+    <div class="h1-act3-txt" data-r>
+      <p class="mvh-raz-h">Cuántas razones para vivir.</p>
+      <ul class="mvh-raz">
+        <li>Un haz de luz en un paseo.</li>
+        <li>Presenciar la dulzura de un abuelo y la inocencia de una nieta.</li>
+        <li>Esa nube en un día lluvioso.</li>
+        <li>Cualquier estúpida interacción.</li>
+        <li>Pensar y reflexionar —⁠y viva la introspección.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="h1-act4">
+    <div class="h1-act4-txt" data-r>
+      <p class="mvh-cl">Quien no se conoce está destinado a vivir perdido. Qué triste vivir una vida sin protagonismo.</p>
+    </div>
+    <figure class="mv-fig h1-act4-img mvh-vagab" data-r data-lb><img src="../assets/img/l/mv-vagab.webp?v=t505" width="1100" height="1081" alt="Viñeta de Vagabond: «Inside, I am infinite…»" loading="lazy" decoding="async" srcset="../assets/img/r/mv-vagab-400.webp?v=t505 400w, ../assets/img/r/mv-vagab-760.webp?v=t505 760w, ../assets/img/l/mv-vagab.webp?v=t505 1100w" sizes="(max-width:820px) 74vw, (max-width:1100px) 264px, 320px"></figure>
+  </div>
+</article>
+</section>
+<section class="sec wrap next nx-fit" aria-label="Siguiente proyecto"><a class="next-a" href="../work/personas/"><span class="eyebrow">Siguiente proyecto — 04</span><span class="next-t">Marca, personal</span><span class="next-i bw"><img src="../assets/img/m/mp-girasoles.webp" width="760" height="1003" alt="" loading="lazy" decoding="async" srcset="../assets/img/r/mp-girasoles-400.webp 400w, ../assets/img/m/mp-girasoles.webp 760w" sizes="(max-width:600px) 19vw, (max-width:1100px) 15vw, 15vw"></span></a>
+<div class="more"><a class="more-a" href="../work/sonido/"><span class="num">01</span><span class="rl" data-t="Music — Content Collaborator"><span>Music — Content Collaborator</span></span><span class="eyebrow">SONIDO</span></a><a class="more-a" href="../work/tech/"><span class="num">02</span><span class="rl" data-t="Gabinete — IA"><span>Gabinete — IA</span></span><span class="eyebrow">TECH</span></a></div></section></main>
+<footer class="ft"><div class="wrap">
+<div class="ft-close" data-r><p class="ft-big">El futuro del trabajo<br>es una conversación<span class="acc">.</span><span class="ft-it">Comencemos la nuestra.</span></p><a class="ft-cta" href="../contact/"><span class="rl" data-t="Hablemos"><span>Hablemos</span></span><span aria-hidden="true">→</span></a></div>
+<div class="ft-g">
+<nav class="ft-c ft-nav" aria-label="Pie de página"><p class="ft-l">Navegación</p><ol><li><a href="../"><small>01</small><span class="rl" data-t="Inicio"><span>Inicio</span></span></a></li><li><a href="../work/"><small>02</small><span class="rl" data-t="Proyectos"><span>Proyectos</span></span></a></li><li><a href="../gallery/"><small>03</small><span class="rl" data-t="Publicaciones"><span>Publicaciones</span></span></a></li><li><a href="../article/"><small>04</small><span class="rl" data-t="Journal"><span>Journal</span></span></a></li><li><a href="../contact/"><small>05</small><span class="rl" data-t="Contacto"><span>Contacto</span></span></a></li></ol></nav>
+<div class="ft-c"><p class="ft-l">Networks</p><ul class="ft-m"><li><a href="https://www.instagram.com/adrivarix" target="_blank" rel="noopener"><span class="rl" data-t="Instagram"><span>Instagram</span></span><span aria-hidden="true">↗</span><span class="vh"> (se abre en una pestaña nueva)</span></a></li><li><a href="https://www.linkedin.com/in/adrianvalenciarios" target="_blank" rel="noopener"><span class="rl" data-t="LinkedIn"><span>LinkedIn</span></span><span aria-hidden="true">↗</span><span class="vh"> (se abre en una pestaña nueva)</span></a></li><li><a href="https://open.spotify.com/playlist/6QJf0xYg1cFt41ECWoVEH4" target="_blank" rel="noopener"><span class="rl" data-t="Spotify"><span>Spotify</span></span><span aria-hidden="true">↗</span><span class="vh"> (se abre en una pestaña nueva)</span></a></li></ul></div>
+<div class="ft-c"><p class="ft-l">Contacto</p><ul class="ft-m"><li><a class="ft-mail" href="mailto:adrianvalencia.rrhh@gmail.com"><span class="rl" data-t="adrianvalencia.rrhh@gmail.com"><span>adrianvalencia.rrhh@gmail.com</span></span></a></li><li><a href="tel:+34722342682"><span class="rl" data-t="+34 722 34 26 82"><span>+34 722 34 26 82</span></span></a></li><li><span class="mute">Sevilla, España.</span></li></ul></div>
+<div class="ft-c ft-meta"><p class="ft-l">Sevilla</p><p class="ft-time"><time class="clock" aria-label="Hora en Sevilla">--:--</time></p><p class="ft-st"><i class="live" aria-hidden="true"></i>Búsqueda activa</p></div>
+</div>
+<a class="fl" href="/" aria-label="Cara A: web profesional, adrianvalencia.es"><small>adrianvalencia.es</small><b>Cara A →</b></a>
+<p class="ft-wm fit" aria-hidden="true"><span class="wm">Adrián Valencia</span></p>
+<div class="ft-bot"><span>©2026 Adrián Valencia Ríos</span><span class="mute">Humanist HR + Tech Orchestrator</span><a href="#top" class="totop"><span class="rl" data-t="Volver arriba"><span>Volver arriba</span></span> ↑</a></div>
+</div></footer>
+<div class="sp"><button class="sp-b" type="button" aria-expanded="false" aria-controls="sp-panel"><svg class="sp-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="flex:none;fill:currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="sp-l">Resonancia</span><span class="vh">: abrir playlist de Spotify</span></button>
+<div class="sp-panel" id="sp-panel" hidden data-src="https://open.spotify.com/embed/playlist/6QJf0xYg1cFt41ECWoVEH4?theme=0"><div class="sp-h"><span>Playlist varix — Spotify</span><a href="https://open.spotify.com/playlist/6QJf0xYg1cFt41ECWoVEH4" target="_blank" rel="noopener">Abrir ↗<span class="vh"> (se abre en una pestaña nueva)</span></a></div><div class="sp-f"></div></div></div>
+<div class="mv-lb" id="mv-lb" hidden role="dialog" aria-modal="true" aria-label="Fotografía ampliada"><button class="mv-lb-x" type="button" aria-label="Cerrar">×</button><img alt=""></div>
+<script src="../assets/site.js?v=ca88d4584a" defer></script>
+<script>
+(function(){
+  /* Foco sutil por opacidad en las 5 razones (escritorio hover CSS + toque en móvil/tableta) */
+  var list = document.querySelector('.mvh-raz');
+  if (list) {
+    var items = list.querySelectorAll('li');
+    items.forEach(function(li){
+      li.addEventListener('click', function(e){
+        e.stopPropagation();
+        var was = li.classList.contains('is-active');
+        items.forEach(function(x){ x.classList.remove('is-active'); });
+        if (!was) {
+          li.classList.add('is-active');
+          list.classList.add('has-active');
+        } else {
+          list.classList.remove('has-active');
+        }
+      });
+    });
+    document.addEventListener('click', function(){
+      items.forEach(function(x){ x.classList.remove('is-active'); });
+      list.classList.remove('has-active');
+    });
+  }
+
+  /* Visor lightbox limpio al pulsar cualquier fotografía */
+  var lb = document.getElementById('mv-lb');
+  var lbImg = lb ? lb.querySelector('img') : null;
+  var lbClose = lb ? lb.querySelector('.mv-lb-x') : null;
+  var lastFocus = null;
+  if (lb && lbImg) {
+    function openLb(img){
+      lastFocus = document.activeElement;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      lb.hidden = false;
+      requestAnimationFrame(function(){ lb.classList.add('is-open'); });
+      if (lbClose) lbClose.focus();
+    }
+    function closeLb(){
+      if (lb.hidden) return;
+      lb.classList.remove('is-open');
+      setTimeout(function(){
+        lb.hidden = true;
+        lbImg.removeAttribute('src');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }, 240);
+    }
+    document.querySelectorAll('.mv-fig[data-lb]').forEach(function(fig){
+      var img = fig.querySelector('img');
+      if (!img) return;
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('aria-label', 'Ampliar fotografía: ' + (img.alt || 'imagen'));
+      fig.addEventListener('click', function(){ openLb(img); });
+      fig.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img); }
+      });
+    });
+    lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+  }
+})();
+</script>
+</body></html>
