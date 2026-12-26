@@ -1,0 +1,363 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi vida — Adrián Valencia</title><meta name="description" content="La vida. Nuestro proyecto único. ¿Es esta una buena vida? Y qué importa, es la que tenemos."><meta name="author" content="Adrián Valencia Ríos"><meta name="theme-color" content="#0a0a0a"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://adrianvalencia.es/cara-b/work/mi-vida/"><meta property="og:site_name" content="Adrián Valencia Ríos"><meta property="og:locale" content="es_ES"><meta property="og:type" content="article"><meta property="og:url" content="https://adrianvalencia.es/cara-b/work/mi-vida/"><meta property="og:title" content="Mi vida — Adrián Valencia"><meta property="og:description" content="La vida. Nuestro proyecto único. ¿Es esta una buena vida? Y qué importa, es la que tenemos."><meta property="og:image" content="https://adrianvalencia.es/cara-b/assets/img/og/mi-vida.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="1223"><meta property="og:image:alt" content="Atardecer entre árboles con una foto de Adrián de niño superpuesta">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mi vida — Adrián Valencia"><meta name="twitter:description" content="La vida. Nuestro proyecto único. ¿Es esta una buena vida? Y qué importa, es la que tenemos."><meta name="twitter:image" content="https://adrianvalencia.es/cara-b/assets/img/og/mi-vida.jpg">
+<link rel="icon" href="../favicon/favicon.ico?v=18321a51" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32.png?v=18321a51"><link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16.png?v=18321a51"><link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png?v=18321a51">
+<link rel="preload" href="../assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=a0a410de08"><script>document.documentElement.classList.add('js')</script>
+<style>
+/* === Mi vida — Base compartida G1/G2 === */
+.mv-progress{position:fixed;top:0;left:0;width:100%;height:1.5px;z-index:70;pointer-events:none;background:rgba(239,233,223,.06)}
+.mv-progress-bar{display:block;width:100%;height:100%;background:var(--acc);opacity:.82;transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+
+.mv-page{--mv-ink:#e2ded5;--mv-hi:#f5f0e7;--mv-mid:#cdc6ba;--mv-mute:rgba(239,233,223,.52);--mv-rule:rgba(239,233,223,.12);--mv-rule-s:rgba(243,241,234,.10);--mv-acc-soft:rgba(255,91,46,.56)}
+.pg-proj .phead{padding-top:clamp(74px,5.8vw,92px);padding-bottom:clamp(10px,1.2vw,16px)}
+.pg-proj .ph-h{font-size:clamp(68px,8.5vw,128px)!important;line-height:.9}
+.pg-proj .pd.mv-page{padding-top:0;padding-bottom:clamp(24px,3vw,44px)}
+.pg-proj .next{margin-top:clamp(28px,3.6vw,48px)}
+.pg-proj .ft{margin-top:clamp(36px,4.5vw,60px)}
+
+/* Tipografía de lectura */
+.mv-p{margin:0;font:300 16px/1.72 var(--sans);color:var(--mv-ink);text-wrap:pretty}
+.mv-p+.mv-p{margin-top:18px}
+.mv-p .mv-cita{color:var(--mv-hi);font-weight:400}
+
+/* Imágenes interactivas (lightbox) */
+.mv-fig{margin:0;position:relative;overflow:hidden;background:#111110}
+.mv-fig img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease)}
+.mv-fig[data-lb]{cursor:zoom-in}
+.mv-fig[data-lb]:hover img{transform:scale(1.018)}
+.mv-fig.mv-vagab{background:#f2ede4}
+.mv-fig.mv-vagab img{object-fit:contain}
+.mv-fig.mv-mirada{background:#0e0e0d;aspect-ratio:760/420}
+.mv-fig.mv-mirada img{object-fit:cover}
+
+/* Coreografía de entrada suave (respeta reduced-motion y nunca oculta sin JS) */
+.js .mv-rev{opacity:0;transform:translateY(10px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.js .mv-rev.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .mv-rev{opacity:1;transform:none;transition:none}
+  .mv-fig img{transition:none}
+}
+
+/* Lista interactiva de las 5 razones */
+.mv-raz-h{margin:0;font:400 clamp(25px,2.4vw,33px)/1.2 var(--serif);letter-spacing:-.01em;color:var(--mv-hi);text-wrap:balance}
+.mv-raz-list{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--mv-rule-s)}
+.mv-raz-item{border-bottom:1px solid var(--mv-rule-s);transition:opacity .32s var(--ease),border-color .32s var(--ease)}
+.mv-raz-btn{width:100%;display:flex;align-items:baseline;gap:14px;padding:13px 4px;background:none;border:0;color:var(--mv-ink);text-align:left;cursor:pointer;font:400 clamp(15.5px,1.25vw,17.5px)/1.45 var(--sans);letter-spacing:-.003em;transition:color .28s var(--ease),transform .28s var(--ease)}
+.mv-raz-btn:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+.mv-raz-idx{flex:none;font:400 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--mv-mute);transition:color .28s var(--ease)}
+.mv-raz-dot{flex:none;width:5px;height:5px;border-radius:50%;background:rgba(239,233,223,.28);transform:translateY(-2px);transition:background .28s var(--ease),transform .28s var(--ease)}
+.mv-raz-txt{flex:1;text-wrap:pretty}
+.mv-raz-list.has-active .mv-raz-item{opacity:.42}
+.mv-raz-list.has-active .mv-raz-item.is-active{opacity:1;border-bottom-color:rgba(255,91,46,.36)}
+.mv-raz-list.has-active .mv-raz-item.is-active .mv-raz-btn{color:var(--mv-hi);transform:translateX(4px)}
+.mv-raz-list.has-active .mv-raz-item.is-active .mv-raz-idx{color:var(--acc)}
+.mv-raz-list.has-active .mv-raz-item.is-active .mv-raz-dot{background:var(--acc);transform:translateY(-2px) scale(1.35)}
+
+/* Lightbox minimalista */
+.mv-lb[hidden]{display:none}
+.mv-lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:clamp(18px,4vw,44px);background:rgba(8,8,8,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility .28s var(--ease)}
+.mv-lb.is-open{opacity:1;visibility:visible}
+.mv-lb-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,980px);max-height:88vh}
+.mv-lb-img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.mv-lb-img.is-mirada{max-width:min(92vw,760px)}
+.mv-lb-img.is-vagab{background:#f2ede4}
+.mv-lb-cap{margin:0;font:400 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mv-mute);text-align:center}
+.mv-lb-close{position:fixed;top:clamp(14px,2.4vw,26px);right:clamp(14px,2.4vw,28px);background:rgba(20,20,19,.85);border:1px solid var(--line2);border-radius:999px;color:var(--bone);padding:9px 15px;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:border-color .25s}
+.mv-lb-close:hover,.mv-lb-close:focus-visible{border-color:var(--acc);outline:none}
+
+/* Ficha móvil <=820px: solo MI MANTRA naranja (regla fija) */
+@media (max-width:820px){
+  .mv-page .meta{display:none!important}
+  .pg-proj .phead{padding-top:78px;padding-bottom:10px}
+  .pg-proj .ph-h{font-size:clamp(54px,16vw,78px)!important;line-height:.92}
+  .mv-p{font-size:16px;line-height:1.62}
+  .mv-p+.mv-p{margin-top:15px}
+  .sp{right:12px!important;bottom:12px!important}
+  .sp-b{padding:8px 12px!important;font-size:10.5px!important;gap:7px!important}
+  .pg-proj .next{margin-top:42px}
+  .pg-proj .ft{margin-top:52px}
+}
+
+/* === G2: Ensayo cinematográfico con banda de lectura y contrapunto lateral === */
+.mv-g2 .g2-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 28px;padding-bottom:16px;border-bottom:1px solid var(--mv-rule)}
+.mv-g2 .g2-dek{margin:0;font:300 clamp(17px,1.5vw,21px)/1.35 var(--sans);color:var(--mv-hi)}
+.mv-g2 .g2-meta-strip{display:flex;align-items:baseline;gap:24px}
+.mv-g2 .g2-meta-strip .pd-marq{margin:0}
+.mv-g2 .g2-meta-strip .meta{display:flex;gap:22px;width:auto}
+.mv-g2 .g2-meta-strip .meta dt{font-size:9.5px;margin-bottom:2px}
+.mv-g2 .g2-meta-strip .meta dd{font-size:13.5px;color:var(--mv-hi)}
+
+/* Portada G2 escritorio (>=1101px): epígrafe abajo a la IZQUIERDA (col 1-5), foto cinematográfica a la DERECHA (col 6-12) */
+.mv-g2 .g2-cov{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(22px,3vw,44px);align-items:end;margin-top:clamp(16px,1.8vw,22px)}
+.mv-g2 .g2-cov-side{grid-column:1/span 6;border-left:1px solid var(--mv-acc-soft);padding:4px 0 6px 20px}
+.mv-g2 .g2-ak{margin:0 0 12px;font:400 10.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mv-mute)}
+.mv-g2 .g2-mvq{margin:0;font:400 clamp(24px,2.25vw,32px)/1.35 var(--serif);letter-spacing:-.008em;color:var(--mv-mid);text-wrap:pretty}
+.mv-g2 .g2-mvq .mvq-q{color:var(--mv-hi)}
+.mv-g2 .g2-mvq .mvq-e{display:block;margin-top:.32em;color:var(--mv-mid)}
+.mv-g2 .g2-cov-fig{grid-column:7/span 6;aspect-ratio:4/3.9;max-height:495px}
+.mv-g2 .g2-cov-fig img{object-position:50% 24%}
+.mv-g2 .g2-tab-meta{display:none}
+
+/* Secciones del ensayo G2 */
+.mv-g2 .g2-body{margin-top:clamp(30px,3.4vw,44px)}
+.mv-g2 .g2-sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.5vw,36px)}
+.mv-g2 .g2-sec+.g2-sec{margin-top:clamp(28px,3.2vw,42px)}
+
+/* Bloque 1 invertido: retrato B/N col 1-5 | texto + coda vertical col 6-12 */
+.mv-g2 .g2-b1{align-items:center}
+.mv-g2 .g2-b1-fig{grid-column:1/span 4;aspect-ratio:1/1;max-width:370px}
+.mv-g2 .g2-b1-fig img{object-position:50% 24%}
+.mv-g2 .g2-b1-copy{grid-column:5/span 8;max-width:58ch}
+.mv-g2 .g2-coda{margin:20px 0 0;padding:4px 0 4px 18px;border-left:1px solid var(--mv-acc-soft);font:400 clamp(22px,1.95vw,27px)/1.3 var(--serif);letter-spacing:-.008em;color:var(--mv-hi);text-wrap:balance}
+
+/* Bloque 2 cinematográfico: mirada sticky col 1-5 (<=480px) | 3 párrafos en banda fluida col 6-12 */
+.mv-g2 .g2-b2{align-items:start;padding-top:clamp(24px,2.8vw,36px);border-top:1px solid var(--mv-rule)}
+.mv-g2 .g2-b2-media{grid-column:1/span 5;position:sticky;top:92px}
+.mv-g2 .g2-b2-media .mv-mirada{width:100%;max-width:480px}
+.mv-g2 .g2-b2-copy{grid-column:6/span 7;max-width:56ch}
+.mv-g2 .g2-breath{display:block;width:32px;height:1px;background:var(--mv-rule);margin:24px 0}
+
+/* Bloque 3 invertido: 5 razones col 1-7 | ramo 35mm col 8-12 */
+.mv-g2 .g2-b3{align-items:center;padding-top:clamp(24px,2.8vw,36px);border-top:1px solid var(--mv-rule)}
+.mv-g2 .g2-b3-txt{grid-column:1/span 8}
+.mv-g2 .g2-b3-fig{grid-column:9/span 4;aspect-ratio:4/4.5;max-height:410px}
+
+/* Bloque 4 invertido: cita con filete vertical col 1-7 | Vagabond col 8-12 */
+.mv-g2 .g2-b4{align-items:center;padding-top:clamp(24px,2.8vw,36px);border-top:1px solid var(--mv-rule)}
+.mv-g2 .g2-b4-txt{grid-column:1/span 7;max-width:34ch;border-left:1px solid var(--mv-acc-soft);padding:6px 0 6px 22px}
+.mv-g2 .g2-close{margin:0;font:italic 400 clamp(23px,2.2vw,31px)/1.34 var(--serif);letter-spacing:-.006em;color:var(--mv-hi);text-wrap:pretty}
+.mv-g2 .g2-b4-fig{grid-column:8/span 5;max-width:260px;justify-self:end;aspect-ratio:1100/1081}
+
+/* Tableta nativa (821px - 1100px): texto portada ARRIBA, spreads 2 col invertidos */
+@media (max-width:1100px) and (min-width:821px){
+  .mv-g2 .g2-meta-strip{display:none}
+  .mv-g2 .g2-cov{gap:24px 28px;align-items:start;margin-top:20px}
+  .mv-g2 .g2-cov-side{grid-column:1/-1;order:-1;padding:2px 0 2px 16px}
+  .mv-g2 .g2-tab-meta{display:block;grid-column:1/span 5;padding-top:14px;border-top:1px solid var(--mv-rule)}
+  .mv-g2 .g2-tab-meta .pd-marq{margin:0 0 14px}
+  .mv-g2 .g2-tab-meta .meta{grid-template-columns:1fr 1fr;gap:16px 14px}
+  .mv-g2 .g2-cov-fig{grid-column:6/span 7;aspect-ratio:4/4.0;max-height:460px}
+  .mv-g2 .g2-body{margin-top:46px}
+  .mv-g2 .g2-sec{gap:26px}
+  .mv-g2 .g2-sec+.g2-sec{margin-top:46px}
+  .mv-g2 .g2-b2,.mv-g2 .g2-b3,.mv-g2 .g2-b4{padding-top:34px}
+  .mv-g2 .g2-b2-media{position:static;grid-column:1/span 5}
+  .mv-g2 .g2-b2-media .mv-mirada{max-width:400px}
+  .mv-g2 .g2-b2-copy{grid-column:6/span 7}
+  .mv-g2 .g2-b3-txt{grid-column:1/span 7}
+  .mv-g2 .g2-b3-fig{grid-column:8/span 5}
+  .mv-g2 .g2-b4-txt{grid-column:1/span 7}
+  .mv-g2 .g2-b4-fig{grid-column:8/span 5;max-width:230px}
+}
+
+/* Móvil nativo (<=820px) */
+@media (max-width:820px){
+  .mv-g2 .g2-top{flex-direction:column;gap:8px;padding-bottom:14px}
+  .mv-g2 .g2-dek{font-size:17px;line-height:1.3}
+  .mv-g2 .g2-meta-strip{display:block}
+  .mv-g2 .g2-meta-strip .pd-marq{font-size:11px}
+  .mv-g2 .g2-cov{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:14px}
+  .mv-g2 .g2-cov-side{order:-1;padding:2px 0 2px 14px}
+  .mv-g2 .g2-ak{margin-bottom:8px;font-size:10px}
+  .mv-g2 .g2-mvq{font-size:21px;line-height:1.36}
+  .mv-g2 .g2-mvq .mvq-q,.mv-g2 .g2-mvq .mvq-a,.mv-g2 .g2-mvq .mvq-e{display:block}
+  .mv-g2 .g2-mvq .mvq-a{margin-top:.12em}
+  .mv-g2 .g2-mvq .mvq-e{margin-top:.18em}
+  .mv-g2 .g2-cov-fig{width:100%;aspect-ratio:4/3.85;max-height:350px}
+  .mv-g2 .g2-body{margin-top:24px}
+  .mv-g2 .g2-sec{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .mv-g2 .g2-sec+.g2-sec{margin-top:24px}
+  .mv-g2 .g2-b2,.mv-g2 .g2-b3,.mv-g2 .g2-b4{padding-top:20px}
+  .mv-g2 .g2-b1-copy{order:-1}
+  .mv-g2 .g2-coda{margin-top:18px;padding:3px 0 3px 14px;font-size:21.5px;line-height:1.3}
+  .mv-g2 .g2-b1-fig{width:100%;aspect-ratio:4/3.0;max-width:none}
+  .mv-g2 .g2-b2-media{position:static;order:1}
+  .mv-g2 .g2-b2-copy{display:contents}
+  .mv-g2 .g2-b2-top{order:0}
+  .mv-g2 .g2-breath{display:none}
+  .mv-g2 .g2-b2-bot{order:2}
+  .mv-g2 .g2-b2-media .mv-mirada{width:100%;max-width:342px;margin-inline:auto}
+  .mv-g2 .g2-b3-fig{order:-1;width:100%;aspect-ratio:4/3.65;max-height:320px}
+  .mv-g2 .g2-b4-txt{padding:4px 0 4px 14px}
+  .mv-g2 .g2-close{font-size:22px;line-height:1.34}
+  .mv-g2 .g2-b4-fig{width:100%;max-width:255px;margin-inline:auto}
+  .mv-raz-btn{padding:12px 2px;font-size:15.5px}
+}
+</style>
+</head><body class="pg-proj pd-v2" id="top"><div class="mv-progress" aria-hidden="true"><span class="mv-progress-bar"></span></div><a class="skip" href="#main">Saltar al contenido</a>
+<header class="hd"><div class="hd-in wrap">
+<a class="brand" href="../" aria-label="Adrián Valencia Ríos — inicio"><svg class="smile" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5"/><path d="M11.2 12.6v2.2M20.8 12.6v2.2"/><path d="M10.2 19.2c1.4 2.4 3.4 3.6 5.8 3.6s4.4-1.2 5.8-3.6"/></svg><span class="brand-t">Adrián Valencia Ríos</span></a>
+<nav class="nav" aria-label="Principal"><ul><li><a href="../"><span class="rl" data-t="Inicio"><span>Inicio</span></span></a></li><li><a href="../work/" aria-current="page"><span class="rl" data-t="Proyectos"><span>Proyectos</span></span></a></li><li><a href="../gallery/"><span class="rl" data-t="Publicaciones"><span>Publicaciones</span></span></a></li><li><a href="../article/"><span class="rl" data-t="Journal"><span>Journal</span></span></a></li><li><a href="../contact/"><span class="rl" data-t="Contacto"><span>Contacto</span></span></a></li></ul></nav>
+<p class="hd-meta"><a class="hd-a" href="https://adrianvalencia.es/" aria-label="Cara A: web profesional">Cara A <span aria-hidden="true">→</span></a><span>Sevilla</span> <time class="clock" aria-label="Hora en Sevilla">--:--</time></p>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="vh">Abrir menú</span><i></i><i></i><i></i></button></div></header>
+<div class="menu" id="menu" hidden><nav aria-label="Menú móvil"><ol><li><a href="../"><small>01</small>Inicio</a></li><li><a href="../work/" aria-current="page"><small>02</small>Proyectos</a></li><li><a href="../gallery/"><small>03</small>Publicaciones</a></li><li><a href="../article/"><small>04</small>Journal</a></li><li><a href="../contact/"><small>05</small>Contacto</a></li><li class="mA"><a href="/" aria-label="Cara A: web profesional, adrianvalencia.es"><small>A</small>Cara A<em>adrianvalencia.es</em></a></li></ol></nav>
+<div class="menu-f"><a href="mailto:adrianvalencia.rrhh@gmail.com">adrianvalencia.rrhh@gmail.com</a><div><a href="https://www.instagram.com/adrivarix" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/adrianvalenciarios" target="_blank" rel="noopener">LinkedIn</a><a href="https://open.spotify.com/playlist/6QJf0xYg1cFt41ECWoVEH4" target="_blank" rel="noopener">Spotify</a></div></div></div><main id="main">
+<section class="phead wrap"><p class="eyebrow ld"><a href="../work/">Proyectos</a> / 03 — FILOSOFÍA</p><h1 class="ph-h" style="--w:2.07"><span class="ln"><span>Mi vida</span></span></h1></section>
+<section class="wrap pd mv-page mv-g2">
+  <div class="g2-top mv-rev">
+    <p class="g2-dek">La vida. Nuestro proyecto único.</p>
+    <div class="g2-meta-strip"><p class="pd-marq">MI MANTRA</p><dl class="meta"><div><dt>Categoría</dt><dd>FILOSOFÍA</dd></div><div><dt>Cliente</dt><dd>yo.</dd></div><div><dt>Duración</dt><dd>’til infinity.</dd></div><div><dt>Ubicación</dt><dd>mi mundo.</dd></div></dl></div>
+  </div>
+  <div class="g2-cov">
+    <div class="g2-cov-side mv-rev">
+      <p class="g2-ak">Notas sobre una búsqueda</p>
+      <p class="g2-mvq"><span class="mvq-q">¿Es esta una buena vida?</span> <span class="mvq-a">Y qué importa, es la que tenemos.</span><span class="mvq-e">Hasta el final de nuestros días.</span></p>
+    </div>
+    <div class="g2-tab-meta mv-rev"><p class="pd-marq">MI MANTRA</p><dl class="meta"><div><dt>Categoría</dt><dd>FILOSOFÍA</dd></div><div><dt>Cliente</dt><dd>yo.</dd></div><div><dt>Duración</dt><dd>’til infinity.</dd></div><div><dt>Ubicación</dt><dd>mi mundo.</dd></div></dl></div>
+    <figure class="mv-fig g2-cov-fig mv-rev" data-lb><img src="../assets/img/l/JCHJjIOxZ1.webp" srcset="../assets/img/m/JCHJjIOxZ1.webp 760w, ../assets/img/l/JCHJjIOxZ1.webp 1080w" sizes="(max-width:820px) 92vw, (max-width:1100px) 520px, 680px" width="1080" height="1468" alt="Atardecer entre árboles con una foto de Adrián de niño superpuesta" fetchpriority="high" decoding="async"></figure>
+  </div>
+  <article class="g2-body" aria-label="Ensayo Mi vida">
+    <div class="g2-sec g2-b1">
+      <figure class="mv-fig g2-b1-fig mv-rev" data-lb><img src="../assets/img/m/caDWBBvGrC.webp" width="714" height="710" alt="Adrián de niño, en blanco y negro" loading="lazy" decoding="async" srcset="../assets/img/r/caDWBBvGrC-400.webp 400w, ../assets/img/m/caDWBBvGrC.webp 714w" sizes="(max-width:820px) 92vw, (max-width:1100px) 360px, 460px"></figure>
+      <div class="g2-b1-copy mv-rev">
+        <p class="mv-p">Eres la persona que siempre ha estado contigo, y siempre lo hará. Desde que nacemos, con falta de consciencia —⁠hasta que morimos, aunque la mente no se mantenga cuerda.</p>
+        <p class="mv-p">La vida es un privilegio que siempre está ahí, pero debemos aprovechar. Somos dueños de nuestra propia vida —⁠hay personas que ganan el privilegio de acompañarnos en ella, y nosotros el honor de que lo hagan⁠—, pero sigue siendo nuestra.</p>
+        <p class="g2-coda">Qué menos que tener una buena relación con uno mismo.</p>
+      </div>
+    </div>
+    <div class="g2-sec g2-b2">
+      <div class="g2-b2-media mv-rev">
+        <figure class="mv-fig mv-mirada" data-lb><img src="img/mv-mirada.webp" width="760" height="420" alt="Retrato de la mirada de Adrián en blanco y negro" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="g2-b2-copy mv-rev">
+        <div class="g2-b2-top">
+          <p class="mv-p">Los estoicos definían la felicidad como virtud —⁠y cuánta verdad que con virtud todo es más sencillo⁠—. <span class="mv-cita">«Toma las riendas de lo controlable, acepta lo incontrolable»</span>. Cuánta fortaleza implica.</p>
+          <p class="mv-p">Felicidad, tesoro entre tesoros. En mi opinión, estado semipermanente —⁠virtuoso⁠— ataraxia —⁠<span class="mv-cita">«imperturbabilidad mental»</span>. Y cuánta paz puede uno disfrutar siendo consciente de su propia persona. Cuán genuinos podríamos ser y actuar.</p>
+        </div>
+        <span class="g2-breath" aria-hidden="true"></span>
+        <div class="g2-b2-bot">
+          <p class="mv-p">A lo largo de mi vida, es algo que he podido anhelar, que decidí buscar. Un fin para muchos, un proceso para mí. Un día, a raíz de una excusa —⁠y benditas las excusas: pequeñas chispas que pueden encender la llama del cambio⁠— decidí conocerme, lanzarme a mis inseguridades, y entre luchas, lograr aceptarme hasta respetarme, seguir mejorando, hasta el punto de merecer el privilegio de quererme.</p>
+        </div>
+      </div>
+    </div>
+    <div class="g2-sec g2-b3">
+      <div class="g2-b3-txt mv-rev">
+        <p class="mv-raz-h">Cuántas razones para vivir.</p>
+        <ol class="mv-raz-list"><li class="mv-raz-item"><button class="mv-raz-btn" type="button" aria-pressed="false"><span class="mv-raz-dot" aria-hidden="true"></span><span class="mv-raz-txt">Un haz de luz en un paseo.</span></button></li><li class="mv-raz-item"><button class="mv-raz-btn" type="button" aria-pressed="false"><span class="mv-raz-dot" aria-hidden="true"></span><span class="mv-raz-txt">Presenciar la dulzura de un abuelo y la inocencia de una nieta.</span></button></li><li class="mv-raz-item"><button class="mv-raz-btn" type="button" aria-pressed="false"><span class="mv-raz-dot" aria-hidden="true"></span><span class="mv-raz-txt">Esa nube en un día lluvioso.</span></button></li><li class="mv-raz-item"><button class="mv-raz-btn" type="button" aria-pressed="false"><span class="mv-raz-dot" aria-hidden="true"></span><span class="mv-raz-txt">Cualquier estúpida interacción.</span></button></li><li class="mv-raz-item"><button class="mv-raz-btn" type="button" aria-pressed="false"><span class="mv-raz-dot" aria-hidden="true"></span><span class="mv-raz-txt">Pensar y reflexionar —⁠y viva la introspección.</span></button></li></ol>
+      </div>
+      <figure class="mv-fig g2-b3-fig mv-rev" data-lb><img src="img/mv-flores.webp" width="1079" height="1364" alt="Ramo de flores en el césped bajo luz de tarde, fotografía analógica" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="g2-sec g2-b4">
+      <div class="g2-b4-txt mv-rev">
+        <p class="g2-close">Quien no se conoce está destinado a vivir perdido. Qué triste vivir una vida sin protagonismo.</p>
+      </div>
+      <figure class="mv-fig mv-vagab g2-b4-fig mv-rev" data-lb><img src="../assets/img/l/mv-vagab.webp?v=t505" width="1100" height="1081" alt="Viñeta de Vagabond: «Inside, I am infinite…»" loading="lazy" decoding="async" srcset="../assets/img/r/mv-vagab-400.webp?v=t505 400w, ../assets/img/r/mv-vagab-760.webp?v=t505 760w, ../assets/img/l/mv-vagab.webp?v=t505 1100w" sizes="(max-width:820px) 342px, (max-width:1100px) 290px, 330px"></figure>
+    </div>
+  </article>
+</section>
+<section class="sec wrap next nx-fit" aria-label="Siguiente proyecto"><a class="next-a" href="../work/personas/"><span class="eyebrow">Siguiente proyecto — 04</span><span class="next-t">Marca, personal</span><span class="next-i bw"><img src="../assets/img/m/mp-girasoles.webp" width="760" height="1003" alt="" loading="lazy" decoding="async" srcset="../assets/img/r/mp-girasoles-400.webp 400w, ../assets/img/m/mp-girasoles.webp 760w" sizes="(max-width:600px) 19vw, (max-width:1100px) 15vw, 15vw"></span></a>
+<div class="more"><a class="more-a" href="../work/sonido/"><span class="num">01</span><span class="rl" data-t="Music — Content Collaborator"><span>Music — Content Collaborator</span></span><span class="eyebrow">SONIDO</span></a><a class="more-a" href="../work/tech/"><span class="num">02</span><span class="rl" data-t="Gabinete — IA"><span>Gabinete — IA</span></span><span class="eyebrow">TECH</span></a></div></section></main><footer class="ft"><div class="wrap">
+<div class="ft-close" data-r><p class="ft-big">El futuro del trabajo<br>es una conversación<span class="acc">.</span><span class="ft-it">Comencemos la nuestra.</span></p><a class="ft-cta" href="../contact/"><span class="rl" data-t="Hablemos"><span>Hablemos</span></span><span aria-hidden="true">→</span></a></div>
+<div class="ft-g">
+<nav class="ft-c ft-nav" aria-label="Pie de página"><p class="ft-l">Navegación</p><ol><li><a href="../"><small>01</small><span class="rl" data-t="Inicio"><span>Inicio</span></span></a></li><li><a href="../work/"><small>02</small><span class="rl" data-t="Proyectos"><span>Proyectos</span></span></a></li><li><a href="../gallery/"><small>03</small><span class="rl" data-t="Publicaciones"><span>Publicaciones</span></span></a></li><li><a href="../article/"><small>04</small><span class="rl" data-t="Journal"><span>Journal</span></span></a></li><li><a href="../contact/"><small>05</small><span class="rl" data-t="Contacto"><span>Contacto</span></span></a></li></ol></nav>
+<div class="ft-c"><p class="ft-l">Networks</p><ul class="ft-m"><li><a href="https://www.instagram.com/adrivarix" target="_blank" rel="noopener"><span class="rl" data-t="Instagram"><span>Instagram</span></span><span aria-hidden="true">↗</span><span class="vh"> (se abre en una pestaña nueva)</span></a></li><li><a href="https://www.linkedin.com/in/adrianvalenciarios" target="_blank" rel="noopener"><span class="rl" data-t="LinkedIn"><span>LinkedIn</span></span><span aria-hidden="true">↗</span><span class="vh"> (se abre en una pestaña nueva)</span></a></li><li><a href="https://open.spotify.com/playlist/6QJf0xYg1cFt41ECWoVEH4" target="_blank" rel="noopener"><span class="rl" data-t="Spotify"><span>Spotify</span></span><span aria-hidden="true">↗</span><span class="vh"> (se abre en una pestaña nueva)</span></a></li></ul></div>
+<div class="ft-c"><p class="ft-l">Contacto</p><ul class="ft-m"><li><a class="ft-mail" href="mailto:adrianvalencia.rrhh@gmail.com"><span class="rl" data-t="adrianvalencia.rrhh@gmail.com"><span>adrianvalencia.rrhh@gmail.com</span></span></a></li><li><a href="tel:+34722342682"><span class="rl" data-t="+34 722 34 26 82"><span>+34 722 34 26 82</span></span></a></li><li><span class="mute">Sevilla, España.</span></li></ul></div>
+<div class="ft-c ft-meta"><p class="ft-l">Sevilla</p><p class="ft-time"><time class="clock" aria-label="Hora en Sevilla">--:--</time></p><p class="ft-st"><i class="live" aria-hidden="true"></i>Búsqueda activa</p></div>
+</div>
+<a class="fl" href="/" aria-label="Cara A: web profesional, adrianvalencia.es"><small>adrianvalencia.es</small><b>Cara A →</b></a>
+<p class="ft-wm fit" aria-hidden="true"><span class="wm">Adrián Valencia</span></p>
+<div class="ft-bot"><span>©2026 Adrián Valencia Ríos</span><span class="mute">Humanist HR + Tech Orchestrator</span><a href="#top" class="totop"><span class="rl" data-t="Volver arriba"><span>Volver arriba</span></span> ↑</a></div>
+</div></footer>
+<div class="mv-lb" id="mv-lb" hidden role="dialog" aria-modal="true" aria-label="Visor de fotografía"><button class="mv-lb-close" type="button">Cerrar ×</button><div class="mv-lb-in"><img class="mv-lb-img" alt=""><p class="mv-lb-cap"></p></div></div>
+<div class="sp"><button class="sp-b" type="button" aria-expanded="false" aria-controls="sp-panel"><svg class="sp-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="flex:none;fill:currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="sp-l">Resonancia</span><span class="vh">: abrir playlist de Spotify</span></button>
+<div class="sp-panel" id="sp-panel" hidden data-src="https://open.spotify.com/embed/playlist/6QJf0xYg1cFt41ECWoVEH4?theme=0"><div class="sp-h"><span>Playlist varix — Spotify</span><a href="https://open.spotify.com/playlist/6QJf0xYg1cFt41ECWoVEH4" target="_blank" rel="noopener">Abrir ↗<span class="vh"> (se abre en una pestaña nueva)</span></a></div><div class="sp-f"></div></div></div>
+<script src="../assets/site.js?v=ca88d4584a" defer></script>
+<script>
+(function(){
+  /* 1. Barra de progreso de lectura */
+  var bar = document.querySelector('.mv-progress-bar');
+  if (bar) {
+    var tick = false;
+    var update = function() {
+      tick = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  /* 2. Coreografía de entrada suave */
+  var revs = document.querySelectorAll('.mv-rev');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    revs.forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96) el.classList.add('is-in');
+      else io.observe(el);
+    });
+  } else {
+    revs.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* 3. Interacción táctil y hover en las 5 razones */
+  var list = document.querySelector('.mv-raz-list');
+  if (list) {
+    var items = Array.prototype.slice.call(list.querySelectorAll('.mv-raz-item'));
+    var locked = null;
+    var setActive = function(el) {
+      items.forEach(function(it){ it.classList.toggle('is-active', it === el); });
+      list.classList.toggle('has-active', !!el);
+    };
+    items.forEach(function(it) {
+      var btn = it.querySelector('.mv-raz-btn');
+      it.addEventListener('mouseenter', function(){ if (!locked) setActive(it); });
+      it.addEventListener('mouseleave', function(){ if (!locked) setActive(null); });
+      if (btn) {
+        btn.addEventListener('click', function() {
+          if (locked === it) { locked = null; setActive(null); btn.setAttribute('aria-pressed', 'false'); }
+          else {
+            items.forEach(function(o){ var b = o.querySelector('.mv-raz-btn'); if (b) b.setAttribute('aria-pressed', 'false'); });
+            locked = it; setActive(it); btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    });
+  }
+
+  /* 4. Lightbox minimalista para fotografías */
+  var lb = document.getElementById('mv-lb');
+  if (lb) {
+    var lbImg = lb.querySelector('.mv-lb-img');
+    var lbCap = lb.querySelector('.mv-lb-cap');
+    var lbClose = lb.querySelector('.mv-lb-close');
+    var lastFocus = null;
+    var openLb = function(fig) {
+      var img = fig.querySelector('img');
+      if (!img) return;
+      lastFocus = document.activeElement;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      lbImg.className = 'mv-lb-img' + (fig.classList.contains('mv-mirada') ? ' is-mirada' : '') + (fig.classList.contains('mv-vagab') ? ' is-vagab' : '');
+      lbCap.textContent = img.alt || '';
+      lb.hidden = false;
+      requestAnimationFrame(function(){ lb.classList.add('is-open'); });
+      lbClose.focus();
+    };
+    var closeLb = function() {
+      lb.classList.remove('is-open');
+      setTimeout(function(){ lb.hidden = true; lbImg.removeAttribute('src'); }, 260);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    document.querySelectorAll('.mv-fig[data-lb]').forEach(function(fig) {
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('aria-label', 'Ampliar fotografía: ' + (fig.querySelector('img')?.alt || 'imagen'));
+      fig.addEventListener('click', function(){ openLb(fig); });
+      fig.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(fig); } });
+    });
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+  }
+})();
+</script>
+</body></html>
