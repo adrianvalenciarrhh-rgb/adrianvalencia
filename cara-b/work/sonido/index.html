@@ -85,11 +85,22 @@
   .pd-mus .pd-live{margin-top:0!important;border-top:1px solid var(--line);padding-top:32px}
 }
 
-/* 6. Arreglo definitivo del bug de deslizamiento en móvil/tablet (<=820 px) en la tira 01/03-03/03:
-   pan-y nativo + overflow-x hidden para que el scroll vertical nunca desplace 01/03 ni frene la página;
-   el swipe horizontal intencionado se gestiona con el listener de intención táctil. */
+/* t672 · Carrusel nativo de las tres fotos de concierto en móvil (<=820 px) */
 @media (max-width:820px){
-  .pd-mus .pd-g > ul.pd-strip-c{overflow-x:hidden!important;overflow-y:hidden!important;touch-action:pan-y!important;scroll-snap-type:none!important;overscroll-behavior-x:auto!important}
+ .pd-v2.pd-mus .pd-g > ul.pd-strip-c{
+  display:flex;flex-wrap:nowrap;min-width:0;max-width:100%;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  touch-action:pan-x pan-y!important;
+  scroll-snap-type:x mandatory!important;
+  overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none
+ }
+ .pd-v2.pd-mus .pd-g > ul.pd-strip-c > li{
+  flex:0 0 100%;min-width:0;max-width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always
+ }
+ .pd-v2.pd-mus .pd-g > ul.pd-strip-c img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 }
 
 /* t642 · lámina vertical de pausa: entera y contenida */
@@ -129,6 +140,14 @@
  }
  .pd-v2.pd-mus .pd-an-body > .pd-an-r > li{flex:1;display:flex;flex-direction:column;justify-content:center}
  .pd-v2.pd-mus .pd-an-body > .pd-an-r > li > a{width:100%}
+}
+
+/* t670 · La frase y la foto de Mr. Morale forman una unidad en móvil y tableta */
+@media (max-width:820px){
+ .pd-v2.pd-mus .pd-g > .pd-mid{margin-top:20px!important}
+}
+@media (min-width:821px) and (max-width:1100px){
+ .pd-v2.pd-mus .pd-g > .pd-mid{margin-top:22px!important}
 }
 </style></head><body class="pg-proj pd-v2 pd-mus" id="top"><a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd"><div class="hd-in wrap">
@@ -181,9 +200,12 @@
 <div class="ft-bot"><span>©2026 Adrián Valencia Ríos</span><span class="mute">Humanist HR + Tech Orchestrator</span><a href="#top" class="totop"><span class="rl" data-t="Volver arriba"><span>Volver arriba</span></span> ↑</a></div>
 </div></footer><div class="sp"><button class="sp-b" type="button" aria-expanded="false" aria-controls="sp-panel"><svg class="sp-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="flex:none;fill:currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="sp-l">Resonancia</span><span class="vh">: abrir playlist de Spotify</span></button>
 <div class="sp-panel" id="sp-panel" hidden data-src="https://open.spotify.com/embed/playlist/6QJf0xYg1cFt41ECWoVEH4?theme=0"><div class="sp-h"><span>Playlist varix — Spotify</span><a href="https://open.spotify.com/playlist/6QJf0xYg1cFt41ECWoVEH4" target="_blank" rel="noopener">Abrir ↗<span class="vh"> (se abre en una pestaña nueva)</span></a></div><div class="sp-f"></div></div></div><script src="../../assets/site.js?v=ca88d4584a" defer></script><script>
-(()=>{const u=document.querySelector('.pd-strip-c');if(!u)return;const mq=matchMedia('(max-width:820px)');let sx=0,sy=0,t=0;
-u.addEventListener('touchstart',e=>{if(!mq.matches||e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t=Date.now()},{passive:true});
-u.addEventListener('touchend',e=>{if(!mq.matches||!t||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy,dt=Date.now()-t;t=0;
-if(dt<600&&Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.6){const n=u.children.length,w=Math.max(1,u.clientWidth),cur=Math.round(u.scrollLeft/w),nxt=(cur+(dx<0?1:-1)+n)%n;
-u.scrollTo({left:nxt*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}},{passive:true});})();
-<\/script></body></html>
+(()=>{const u=document.querySelector('.pd-strip-c');if(!u)return;const mq=matchMedia('(max-width:820px)');
+let sx=0,sy=0,active=false,dragged=false,left=0;
+u.addEventListener('pointerdown',e=>{active=mq.matches&&e.isPrimary;dragged=false;sx=e.clientX;sy=e.clientY;left=u.scrollLeft},{passive:true});
+u.addEventListener('pointermove',e=>{if(!active)return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)dragged=true},{passive:true});
+u.addEventListener('pointercancel',()=>{if(active){dragged=true;active=false}},{passive:true});
+u.addEventListener('pointerup',e=>{if(!active)return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10||Math.abs(u.scrollLeft-left)>2)dragged=true;active=false},{passive:true});
+u.addEventListener('click',e=>{if(mq.matches&&e.detail!==0&&dragged){e.preventDefault();e.stopImmediatePropagation();dragged=false}},true);
+})();
+</script></body></html>
